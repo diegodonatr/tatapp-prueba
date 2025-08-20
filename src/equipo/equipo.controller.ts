@@ -26,18 +26,18 @@ export class EquipoController {
     return this.equipoService.getIntegrantesArea(area as areasEquipo);
   }
   //Conseguir todos los integrantes del equipo, indicando si es lider o no
-  @Get(`integrantes`)
+  @Get('integrantes')
   getTodosLosIntegrantes(): Integrante[] {
     return this.equipoService.getTodosLosIntegrantes();
   }
   //De acuerdo con un rut, retornar el integrante al que corresponde
-  @Get(`integrantes/:rut`)
+  @Get('integrantes/:rut')
   getFiltrarPorRut(@Param("rut") rut: string): Integrante {
     return this.equipoService.GetFiltrarPorRut(rut);
   }
 
   //Lista de cada area con su respectivo integrante
-  @Get(`integrante-por-area`)
+  @Get('integrante-por-area')
   getListaArea() {
     return this.equipoService.getIntegrantesPorArea();
   }

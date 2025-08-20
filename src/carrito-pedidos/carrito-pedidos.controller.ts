@@ -15,7 +15,7 @@ export class CarritoPedidosController {
   }
   ///CARRITO///
   //  Mostrar carrito
-  @Get()
+  @Get('resumen')
   getResumen() {
     return this.carritoPedidosService.getResumen();
   }
@@ -49,19 +49,19 @@ export class CarritoPedidosController {
 
   ///PEDIDO///
   // HU5: Historial
-  @Get()
+  @Get('historial')
   getPedidos() {
     return this.carritoPedidosService.getPedidos();
   }
 
   // HU5: Detalle
-  @Get(':pedidoId')
+  @Get('historial/:pedidoId')
   getPedidoDetalle(@Param('pedidoId') pedidoId: string) {
     return this.carritoPedidosService.getPedidoDetalle(pedidoId);
   }
 
   // HU5: Repetir pedido
-  @Post(':pedidoId/reordenar')
+  @Post('historial/:pedidoId/reordenar')
   reordenar(@Param('pedidoId') pedidoId: string) {
     return this.carritoPedidosService.reordenar(pedidoId);
   }

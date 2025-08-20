@@ -20,7 +20,7 @@ export class ProductosController {
 
   /// CATÁLOGO (listado/búsqueda)
   // GET /productos/catalogo?categoriaId=...
-  @Get('catalogo')
+  @Get('catalogo/:categoriaId')
   getFiltroCategoria(@Query('categoriaId') categoriaId?: string) {
     return this.productosService.getFiltroCategoria(categoriaId);
   }
@@ -32,7 +32,7 @@ export class ProductosController {
   }
 
   // GET /productos/catalogo/buscar?texto=...
-  @Get('catalogo/buscar')
+  @Get('catalogo/buscar/:texto')
   getFiltroProducto(@Query('texto') texto?: string) {
     return this.productosService.getCatalogoTexto(texto);
   }
