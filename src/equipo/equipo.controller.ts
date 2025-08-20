@@ -8,6 +8,12 @@ import { EcommerceDto } from './dto/ecommerce.dto';
 @Controller('equipo')
 export class EquipoController {
   constructor(private readonly equipoService: EquipoService) { }
+
+  @Get()
+  getNombreModulo() {
+    return this.equipoService.getNombreModulo();
+  }
+
   //Informacion equipo
   @Get('informacion')
   getInfoEquipo(): InformacionEquipoDTO {

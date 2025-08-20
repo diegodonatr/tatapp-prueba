@@ -7,6 +7,10 @@ import { CarritoActualizarCantidadDTO } from './dto/actualizar.carrito.dto';
 @Injectable()
 export class CarritoPedidosService {
 
+  nombreModulo() {
+    return 'Módulo: carrito-pedidos';
+  }
+
   ///CARRITO///
   //  Mostrar carrito (resumen)
   getResumen() {

@@ -9,6 +9,10 @@ import { CarritoActualizarCantidadDTO } from './dto/actualizar.carrito.dto';
 export class CarritoPedidosController {
   constructor(private readonly carritoPedidosService: CarritoPedidosService) { }
 
+  @Get()
+  getnombre() {
+    return this.carritoPedidosService.nombreModulo();
+  }
   ///CARRITO///
   //  Mostrar carrito
   @Get()

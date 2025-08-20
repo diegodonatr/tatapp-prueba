@@ -6,11 +6,16 @@ import { UpdateProductoDto } from './dto/update-producto.dto';
 export class ProductosController {
   constructor(private readonly productosService: ProductosService) { }
 
+  @Get()
+  getnombre() {
+    return this.productosService.nombreModulo();
+  }
+
   /// CATEGORÍAS
   // GET /productos/categorias
   @Get('categorias')
   getCategorias() {
-    return this.productosService.getCategorias(); 
+    return this.productosService.getCategorias();
   }
 
   /// CATÁLOGO (listado/búsqueda)

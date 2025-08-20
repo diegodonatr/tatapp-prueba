@@ -23,7 +23,7 @@ export class EquipoService {
   }
 
   inicializarIntegrantes() {
-      this.integrantes.push(
+    this.integrantes.push(
       new Integrante('19747126-3', 'Diego Andrés Madrid Martinez', areasEquipo.UX_UI, false),
       new Integrante('15206737-2', 'Juan Luis Aguilera León', areasEquipo.UX_UI, false),
       new Integrante('13929090-9', 'Cecilia María Melillán Furicoyán', areasEquipo.UX_UI, true),
@@ -32,21 +32,25 @@ export class EquipoService {
       new Integrante('19846279-9', 'Fabian Esteban Herrera Villagra', areasEquipo.FRONTEND, false),
       new Integrante('17317031-9', 'Cristian Alonso Olivares Herrera', areasEquipo.FRONTEND, false),
       new Integrante('18064090-8', 'Michelle Carolina Navia Zuñiga', areasEquipo.FRONTEND, true),
-      
+
       new Integrante('18721293-6', 'Diego Hernán Donat Riquelme', areasEquipo.BACKEND, true),
       new Integrante('17010245-2', 'Andrés Jara Espinoza', areasEquipo.BACKEND, false),
       new Integrante('20146231-2', 'Valentina Constanza Villanueva Ortiz', areasEquipo.BACKEND, false),
       new Integrante('13434211-0', 'Ermin José Volke Gaete', areasEquipo.BACKEND, false),
-      
+
       new Integrante('19468722-2', 'Camilo Gabriel Casanova Gallegos', areasEquipo.MOBILE, true),
       new Integrante('16519431-4', 'Alejandro Leonardo Del Campo Orozco', areasEquipo.MOBILE, false)
-      )
+    )
   }
 
   inicializarLideres() {
     this.lideres = this.integrantes.filter(i => i.lider === true);
   }
 
+  //0. Nombre modulo
+  getNombreModulo() {
+    return 'Módulo: equipo';
+  }
   //1. Información del equipo
   getInformacionEquipo(): InformacionEquipoDTO {
     const infoAreasIntegrantes = new IntegrantesPorAreaDTO();

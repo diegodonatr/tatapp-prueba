@@ -3,6 +3,11 @@ import { UpdateProductoDto } from './dto/update-producto.dto';
 
 @Injectable()
 export class ProductosService {
+
+  nombreModulo() {
+    return 'Módulo: Productos';
+  }
+
   ///CATEGORIAS///
   //Mostrar todas las categorias
   getCategorias() {
