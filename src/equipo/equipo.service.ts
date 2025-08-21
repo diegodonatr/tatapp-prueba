@@ -60,7 +60,7 @@ export class EquipoService {
       infoAreasIntegrantes[integrante.area].push(integrante);
     }
 
-    infoEquipo.nombre = 'Tatapp';
+    infoEquipo.nombre = 'Célula Dante';
     infoEquipo.areas = Object.values(areasEquipo);
     infoEquipo.integrantes = infoAreasIntegrantes;
     infoEquipo.lideres = this.lideres;
