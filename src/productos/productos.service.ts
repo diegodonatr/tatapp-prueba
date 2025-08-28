@@ -1,8 +1,15 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { UpdateProductoDto } from './dto/update-producto.dto';
+import { Categoria } from './entities/categoria.entity';
+import { Producto } from './entities/producto.entity';
+import { Usuario } from 'src/usuarios/entities/usuario.entity';
+import { UsuariosService } from 'src/usuarios/usuarios.service';
 
 @Injectable()
 export class ProductosService {
+  private productos: Producto[] = []; //Ermin: acá se deben crear datos dummy
+
+constructor(private readonly usuariosService: UsuariosService){}
 
   nombreModulo() {
     return 'Módulo: Productos';
@@ -10,8 +17,14 @@ export class ProductosService {
 
   ///CATEGORIAS///
   //Mostrar todas las categorias
-  getCategorias() {
-    return `lista ordenada de categorias (con icono grande)`
+  getCategorias(): Categoria[] {
+    const categorias: Categoria[] = [];
+    for (const producto of this.productos){
+      if (!categorias.includes(producto.categoria)){
+        categorias.push(producto.categoria)
+      }
+    }
+    return categorias;
   }
 
   ///CATALOGO///
@@ -39,6 +52,24 @@ export class ProductosService {
     return `Filtrar por puntaje o publicacion con reseña`
   }
 
+  getOfertas(): Producto[] {
+    const productosEnOferta: Producto[] = [];
+    for (const producto of this.productos) {
+      if (producto.enOferta) {
+        productosEnOferta.push(producto)
+      }
+    }
+
+    return productosEnOferta;
+  }
+
+  getUltimosProductosComprados(idUsuario: string): Producto[] {
+    const usuarioComprador: Usuario | undefined = this.usuariosService.getUsuarioById(idUsuario);
+    if (!usuarioComprador){
+      throw new InternalServerErrorException('Error en el Backend');
+    }
+    return usuarioComprador.productosComprados;
+  }
 }
 
 
