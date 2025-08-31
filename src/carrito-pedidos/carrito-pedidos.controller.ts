@@ -4,10 +4,14 @@ import { CreateCarritoPedidoDto } from './dto/carrito.resumen.dto ';
 import { UpdateCarritoPedidoDto } from './dto/update-carrito-pedido.dto';
 import { CarritoAgregarDTO } from './dto/agregar.carrito.dto';
 import { CarritoActualizarCantidadDTO } from './dto/actualizar.carrito.dto';
+import { PedidosService } from './pedidos.service';
 
 @Controller('carrito-pedidos')
 export class CarritoPedidosController {
-  constructor(private readonly carritoPedidosService: CarritoPedidosService) { }
+  constructor(
+    private readonly carritoPedidosService: CarritoPedidosService,
+    private readonly pedidoService: PedidosService
+  ) { }
 
   @Get()
   getnombre() {
@@ -51,19 +55,19 @@ export class CarritoPedidosController {
   // HU5: Historial
   @Get('historial')
   getPedidos() {
-    return this.carritoPedidosService.getPedidos();
+    return this.pedidoService.getPedidos();
   }
 
   // HU5: Detalle
   @Get('historial/:pedidoId')
   getPedidoDetalle(@Param('pedidoId') pedidoId: string) {
-    return this.carritoPedidosService.getPedidoDetalle(pedidoId);
+    return this.pedidoService.getPedidoDetalle(pedidoId);
   }
 
   // HU5: Repetir pedido
   @Post('historial/:pedidoId/reordenar')
   reordenar(@Param('pedidoId') pedidoId: string) {
-    return this.carritoPedidosService.reordenar(pedidoId);
+    return this.pedidoService.reordenar(pedidoId);
   }
 
 }

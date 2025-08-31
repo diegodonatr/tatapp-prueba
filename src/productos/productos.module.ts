@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { ProductosService } from './productos.service';
+import { ProductosService } from './categoria.service';
 import { ProductosController } from './productos.controller';
 
 @Module({

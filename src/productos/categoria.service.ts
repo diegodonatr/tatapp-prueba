@@ -6,10 +6,10 @@ import { Usuario } from 'src/usuarios/entities/usuario.entity';
 import { UsuariosService } from 'src/usuarios/usuarios.service';
 
 @Injectable()
-export class ProductosService {
+export class CategoriaService {
   private productos: Producto[] = []; //Ermin: acá se deben crear datos dummy
 
-constructor(private readonly usuariosService: UsuariosService){}
+  constructor(private readonly usuariosService: UsuariosService){}
 
   nombreModulo() {
     return 'Módulo: Productos';
