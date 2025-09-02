@@ -5,6 +5,6 @@ import { UsuariosController } from './usuarios.controller';
 @Module({
   controllers: [UsuariosController],
   providers: [UsuariosService],
-  export: [UsuariosService]
+  exports: [UsuariosService]
 })
 export class UsuariosModule {}

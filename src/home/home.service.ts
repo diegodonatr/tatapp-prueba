@@ -7,25 +7,39 @@ import { CatalogoService } from 'src/productos/catalogo.service';
 import { PublicacionService } from 'src/productos/publicacion.service';
 import { ReseniaService } from 'src/productos/resenia.service';
 import { CategoriaService } from 'src/productos/categoria.service';
+import { PreguntasYRespuestas } from './entities/preguntas-respuestas';
 
 @Injectable()
 export class HomeService {
+  preguntasYRespuestas: PreguntasYRespuestas[] = []; //dummys
   constructor(
     private readonly categoriaService: CategoriaService,
     private readonly catalogoService: CatalogoService,
     private readonly publicacionService: PublicacionService,
-    private readonly reseniaService: ReseniaService
-  ) { }
+    private readonly reseniaService: ReseniaService,
+    //inicializarPreguntasFrecuentes
+  ) {}
 
-  mostrarCategorias(): Categoria[] {
+  inicializarPreguntasFrecuentes() {
+    this.preguntasYRespuestas.push(new PreguntasYRespuestas('¿?', 'R:'))
+    this.preguntasYRespuestas.push(new PreguntasYRespuestas('¿?', 'R:'))
+    this.preguntasYRespuestas.push(new PreguntasYRespuestas('¿?', 'R:'))
+    this.preguntasYRespuestas.push(new PreguntasYRespuestas('¿?', 'R:'))
+  }
+
+  mostrarCategorias() {
     return this.categoriaService.getCategorias();
   }
 
-  mostrarOfertas(): Producto[] {
+  mostrarOfertas() {
     return this.publicacionService.getOfertas();
   }
 
-  mostrarUltimosProductosComprados(idUsuario: string): Producto[] {
+  mostrarUltimosProductosComprados(idUsuario: string) {
     return this.publicacionService.getUltimosProductosComprados(idUsuario);
+  }
+
+  mostrasPreguntasFrecuentas(): PreguntasYRespuestas[] {
+    return this.preguntasYRespuestas;
   }
 }
