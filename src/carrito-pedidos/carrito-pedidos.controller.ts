@@ -6,6 +6,8 @@ import { CarritoAgregarDTO } from './dto/agregar.carrito.dto';
 import { CarritoActualizarCantidadDTO } from './dto/actualizar.carrito.dto';
 import { PedidosService } from './pedidos.service';
 import { CheckoutService } from './checkout.service';
+import { ApiBody, ApiOkResponse, ApiParam } from '@nestjs/swagger';
+import { HistorialPedidoDto } from './dto/historial-pedido.dto';
 
 @Controller('carrito-pedidos')
 export class CarritoPedidosController {
@@ -22,6 +24,7 @@ export class CarritoPedidosController {
   ///CARRITO///
    // :Agregar publicación/servicio
   @Post('items')
+  @ApiBody({type: CarritoAgregarDTO})
   agregar(@Body() dto: CarritoAgregarDTO) {
     return this.carritoPedidosService.agregar(dto);
   }
@@ -50,6 +53,7 @@ export class CarritoPedidosController {
   ///PEDIDO///
   // HU5: Historial
   @Get('historial')
+  @ApiOkResponse({type: HistorialPedidoDto})
   getPedidos() {
     return this.pedidoService.getPedidos();
   }
