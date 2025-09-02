@@ -3,12 +3,12 @@ import { Proveedor } from "./proveedor.entity";
 
 export class Producto{
     constructor(
-        public id: string,
+        public id: number,
         public titulo: string,
         public descripcion: string,
         public precio: number,
-        public proveedor: Proveedor,
-        public categoria: Categoria,
+        public proveedor: string,
+        public categoria: string,
         public enOferta: boolean
     ){}
 }

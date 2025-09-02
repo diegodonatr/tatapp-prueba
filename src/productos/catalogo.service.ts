@@ -11,11 +11,11 @@ export class CatalogoService {
   ///CATALOGO///
   //  filtra el catalogo por categoria
   getFiltroCategoria(categoriaId?: string) {
-    return `Filtrar por categoria `
+    return `Filtrar por categoria ${categoriaId ?? '(vacío)'}`
   }
   //filtrart tipo
   getFiltroTipo(tipo?: `producto` | `servicio`) {
-    return `Filtrar por Servicio o Producto `
+    return `Filtrar por Servicio o Producto ${tipo ?? '(vacío)'}`
   }
   getCatalogoTexto(texto?: string) {
     return `Buscar en catálogo por texto: ${texto ?? '(vacío)'}`

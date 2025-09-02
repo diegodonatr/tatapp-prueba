@@ -18,6 +18,11 @@ export class CategoriaService {
   ///CATEGORIAS///
   //Mostrar todas las categorias
   getCategorias() {
+    const dummyCategorias: Categoria[] = [
+      new Categoria('1','Salud y Belleza','www.lider.cl',1234,true),
+      new Categoria('2','Hogar y Muebles','www.jumbo.cl',6789,false),
+    ];
+    return dummyCategorias;
     // const categorias: Categoria[] = [];
     // for (const producto of this.productos){
     //   if (!categorias.includes(producto.categoria)){
@@ -25,6 +30,9 @@ export class CategoriaService {
     //   }
     // }
     // return categorias;
+  }
+  getCategoriaId(id: string): Categoria | undefined {
+    return this.getCategorias().find(categoria => categoria.id === id);
   }
 }
 

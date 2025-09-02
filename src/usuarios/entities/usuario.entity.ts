@@ -5,6 +5,6 @@ export class Usuario {
         public id: number,
         public nombre: string,
         public mail: string,
-        public productosComprados: Producto[]
+        public productosComprados: string[],
     ){};
 }

@@ -8,6 +8,7 @@ import { IntegrantesPorAreaYLiderDTO } from './dto/integrantes-area-lider.dto';
 import { EcommerceDto } from './dto/ecommerce.dto';
 import { IntegrantesPorAreaDTO } from './dto/integrantes-area.dto';
 
+
 @Injectable()
 export class EquipoService {
   // Inicializar variables importantes
@@ -49,7 +50,15 @@ export class EquipoService {
 
   //0. Nombre modulo
   getNombreModulo() {
-    return 'Módulo: equipo';
+    const dummyEquipo = new Equipo(
+      'Celula Dante',
+      Object.values(areasEquipo).filter(v => typeof v === 'string') as areasEquipo[],
+    this.integrantes,
+    this.lideres,
+      
+      
+    );
+    return dummyEquipo;
   }
   //1. Información del equipo
   getInformacionEquipo(): InformacionEquipoDTO {
@@ -61,7 +70,7 @@ export class EquipoService {
     }
 
     infoEquipo.nombre = 'Célula Dante';
-    infoEquipo.areas = Object.values(areasEquipo);
+    infoEquipo.areas = Object.values(areasEquipo) as areasEquipo[];
     infoEquipo.integrantes = infoAreasIntegrantes;
     infoEquipo.lideres = this.lideres;
 

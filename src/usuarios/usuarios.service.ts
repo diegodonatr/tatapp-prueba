@@ -5,7 +5,15 @@ import { Usuario } from './entities/usuario.entity';
 export class UsuariosService {
     usuarios: Usuario[] = []; //Ermin, acá hay que crear datos dummy
 
-    getUsuarioById(id: string){
+    getUsuarios(id: string){
+        const dummyUsuario: Usuario = {
+            id: 1,
+            nombre: 'Juan Pérez',
+            mail: 'juan@ejemplo.com',
+            productosComprados: ['Shampoo', 'Jabón'],
+        };
+        return dummyUsuario;
+        
         //const usuarioEncontrado: Usuario | undefined = this.usuarios.find((usuario) => usuario.id === +id);
         //if (!usuarioEncontrado){
             //throw new BadRequestException('Usuario no encontado');

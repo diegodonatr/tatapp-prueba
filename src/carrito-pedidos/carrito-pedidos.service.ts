@@ -22,7 +22,7 @@ export class CarritoPedidosService {
     return `Actualizar cantidad → publicaciónId y nuevaCantidad`;
   }
 
-  // Eliminar producto o seervicio
+  // Eliminar producto o servicio
   eliminar(publicacionId: string) {
     return `Eliminar del carrito → publicaciónId=${publicacionId}`;
   }

@@ -21,10 +21,14 @@ export class HomeService {
   ) {}
 
   inicializarPreguntasFrecuentes() {
-    this.preguntasYRespuestas.push(new PreguntasYRespuestas('¿?', 'R:'))
-    this.preguntasYRespuestas.push(new PreguntasYRespuestas('¿?', 'R:'))
-    this.preguntasYRespuestas.push(new PreguntasYRespuestas('¿?', 'R:'))
-    this.preguntasYRespuestas.push(new PreguntasYRespuestas('¿?', 'R:'))
+    const dummyPreguntasFrecuentes = [
+      new PreguntasYRespuestas('¿Cuál es el horario de atención?', 'R: Lunes a Viernes de 9:00 a 18:00'),
+      new PreguntasYRespuestas('¿Hacen envíos a todo Chile?', 'R: Sí, realizamos envíos a todo el país'),
+      new PreguntasYRespuestas('¿Puedo devolver un producto?', 'R: Sí, aceptamos devoluciones dentro de los 30 días'),
+      new PreguntasYRespuestas('¿Tienen tienda física?', 'R: No, somos solo tienda online'),
+    ];
+    this.preguntasYRespuestas.push(...dummyPreguntasFrecuentes);
+    return this.preguntasYRespuestas;
   }
 
   mostrarCategorias() {
