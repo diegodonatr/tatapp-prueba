@@ -12,11 +12,6 @@ export class CarritoPedidosService {
   }
 
   ///CARRITO///
-  //  Mostrar carrito (resumen)
-  getResumen() {
-    return 'Mostrar resumen del carrito (lista simple para revisión)';
-  }
-
   // Agregar producto/servicio
   agregar(dto: CarritoAgregarDTO) {
     return `Agregar al carrito → publicaciónId y cantidad`;
@@ -35,21 +30,5 @@ export class CarritoPedidosService {
   // Limpiar carrito
   limpiar() {
     return 'Limpiar todo el carrito';
-  }
-
-  ///PEDIDO///
-  // Listar pedidos (historial)
-  getPedidos() {
-    return 'Listar historial de pedidos del usuario ';
-  }
-
-  // Detalle de un pedido
-  getPedidoDetalle(pedidoId: string) {
-    return `Mostrar detalle del pedido → pedidoId=${pedidoId}`;
-  }
-
-  //Repetir pedido (reordenar)
-  reordenar(pedidoId: string) {
-    return `Reordenar a partir del pedido → pedidoId=${pedidoId} (clonar al carrito)`;
   }
 }
