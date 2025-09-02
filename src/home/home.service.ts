@@ -17,8 +17,9 @@ export class HomeService {
     private readonly catalogoService: CatalogoService,
     private readonly publicacionService: PublicacionService,
     private readonly reseniaService: ReseniaService,
-    //inicializarPreguntasFrecuentes
-  ) {}
+  ) {
+    this.inicializarPreguntasFrecuentes();
+  }
 
   inicializarPreguntasFrecuentes() {
     const dummyPreguntasFrecuentes = [
@@ -39,8 +40,8 @@ export class HomeService {
     return this.publicacionService.getOfertas();
   }
 
-  mostrarUltimosProductosComprados(idUsuario: string) {
-    return this.publicacionService.getUltimosProductosComprados(idUsuario);
+  mostrarUltimosProductosComprados() {
+    return this.publicacionService.getUltimosProductosComprados();
   }
 
   mostrasPreguntasFrecuentas(): PreguntasYRespuestas[] {

@@ -5,7 +5,7 @@ import { Usuario } from "src/usuarios/entities/usuario.entity";
 
 @Injectable()
 export class PublicacionService {
-    private productos: Producto[] = []; //Ermin: acá se deben crear datos dummy
+    private productos: Producto[] = [];
 
     constructor(private readonly usuariosService: UsuariosService) { }
 
@@ -16,18 +16,16 @@ export class PublicacionService {
     }
 
     getOfertas() {
-        // const productosEnOferta: Producto[] = [];
-        // for (const producto of this.productos) {
-        //     if (producto.enOferta) {
-        //         productosEnOferta.push(producto)
-        //     }
-        // }
-
-        // return productosEnOferta;
-        return '';
+        return [{nombre: 'Shampoo', precio: 10000, rebaja: '30%'},
+                {nombre: 'Acondicionador', precio: 9000, rebaja: '40%'},
+                {nombre: 'Tapsin', precio: 990, rebaja: '15%'}
+        ];
     }
 
-    getUltimosProductosComprados(idUsuario: string){
-        return '';
+    getUltimosProductosComprados(){
+        return [{nombre: 'Paracetamol', precio: 2000, fechaCompra: new Date()},
+                {nombre: 'Cortauñas', precio: 2500, fechaCompra: new Date()},
+                {nombre: 'Algodón', precio: 990, fechaCompra: new Date()}
+        ];;
     }
 }

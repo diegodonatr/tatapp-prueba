@@ -6,30 +6,28 @@ import { Producto } from "./entities/producto.entity";
 export class ProductosService {
   productos: Producto[] = [];
 
-  getProductos() {
-    const dummyProductos: Producto[] = [
-      new Producto(
-        1,
-        'Shampoo',
-        'Anticaspa',
-        5000,
-        'Lider',
-        'Categoria 1',
-        true
-      ),
-      new Producto(
-        2,
-        'Jabon',
-        'Hidratante',
-        2000,
-        'Jumbo',
-        'Categoria 2',
-        false
-      ),
-    ];
+  dummyProductos: Producto[] = [
+    new Producto(
+      1,
+      'Shampoo',
+      'Anticaspa',
+      5000,
+      'Lider',
+      'Categoria 1',
+      true
+    ),
+    new Producto(
+      2,
+      'Jabon',
+      'Hidratante',
+      2000,
+      'Jumbo',
+      'Categoria 2',
+      false
+    ),
+  ];
 
-    return dummyProductos;
+  getProductos() {
+    return this.dummyProductos;
   }
 }
-
-

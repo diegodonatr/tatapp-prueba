@@ -7,7 +7,7 @@ import { UsuariosService } from 'src/usuarios/usuarios.service';
 
 @Injectable()
 export class CategoriaService {
-  private productos: Producto[] = []; //Ermin: acá se deben crear datos dummy
+  private productos: Producto[] = [];
 
   constructor(private readonly usuariosService: UsuariosService){}
 

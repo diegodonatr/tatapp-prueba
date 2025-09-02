@@ -8,22 +8,22 @@ import { PreguntasYRespuestas } from './entities/preguntas-respuestas';
 export class HomeController {
   constructor(private readonly homeService: HomeService) {}
 
-  @Get()
+  @Get('categorias')
   mostrarCategorias() {
     return this.homeService.mostrarCategorias();
   }
 
-  @Get()
+  @Get('ofertas')
   mostrarOfertas() {
     return this.homeService.mostrarOfertas();
   }
 
-  @Get()
-  mostrarUltimosProductosComprados(idUsuario: string){
-    return this.homeService.mostrarUltimosProductosComprados(idUsuario);
+  @Get('ultimos-productos')
+  mostrarUltimosProductosComprados(){
+    return this.homeService.mostrarUltimosProductosComprados();
   }
 
-  @Get()
+  @Get('pyr')
   mostrarPreguntasFrecuentes(): PreguntasYRespuestas[] {
     return this.homeService.mostrasPreguntasFrecuentas();
   }

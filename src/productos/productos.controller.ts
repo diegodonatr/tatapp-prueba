@@ -16,7 +16,7 @@ export class ProductosController {
   ) { }
 
   @Get()
-  getnombre() {
+  getNombreModulo() {
     return this.categoriaService.nombreModulo();
   }
 
