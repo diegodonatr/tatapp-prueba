@@ -1,5 +1,4 @@
 import { Injectable } from "@nestjs/common";
-import { UsuariosService } from "src/usuarios/usuarios.service";
 import { Producto } from "./entities/producto.entity";
 import { CategoriaService } from "./categoria.service";
 
@@ -7,9 +6,7 @@ import { CategoriaService } from "./categoria.service";
 export class CatalogoService {
   private productos: Producto[] = [];
 
-  constructor(private readonly usuariosService: UsuariosService,
-    private readonly categoriaService: CategoriaService
-  ){}
+  constructor(private readonly categoriaService: CategoriaService){}
 
   ///CATALOGO///
   //  filtra el catalogo por categoria

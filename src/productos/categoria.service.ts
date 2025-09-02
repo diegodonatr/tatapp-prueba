@@ -2,14 +2,12 @@ import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { UpdateProductoDto } from './dto/update-producto.dto';
 import { Categoria } from './entities/categoria.entity';
 import { Producto } from './entities/producto.entity';
-import { Usuario } from 'src/usuarios/entities/usuario.entity';
-import { UsuariosService } from 'src/usuarios/usuarios.service';
 
 @Injectable()
 export class CategoriaService {
   private productos: Producto[] = [];
 
-  constructor(private readonly usuariosService: UsuariosService){}
+  constructor(){}
 
   nombreModulo() {
     return 'Módulo: Productos';

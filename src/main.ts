@@ -3,7 +3,6 @@ import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { EquipoModule } from './equipo/equipo.module';
 import { ProductosModule } from './productos/productos.module';
-import { UsuariosModule } from './usuarios/usuarios.module';
 import { CarritoPedidosModule } from './carrito-pedidos/carrito-pedidos.module';
 import { HomeModule } from './home/home.module';
 
@@ -36,20 +35,6 @@ async function bootstrap() {
     include: [ProductosModule],
   });
   SwaggerModule.setup('api/productos', app, productosDocument);
-
-
-    // MÓDULO USUARIOS
-  const usuariosConfig = new DocumentBuilder()
-  .setTitle('API Tatapp Módulo Usuarios')
-  .setDescription('API REST para aplicación Tatapp')
-  .setVersion('1.0.0')
-  .addTag('api-tatapp')
-  .build();
-
-  const usuariosDocument = SwaggerModule.createDocument(app, usuariosConfig, {
-    include: [UsuariosModule],
-  });
-  SwaggerModule.setup('api/usuarios', app, usuariosDocument);
 
 
   // MÓDULO CARRITO
