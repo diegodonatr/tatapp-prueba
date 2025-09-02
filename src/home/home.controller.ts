@@ -2,7 +2,9 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { HomeService } from './home.service';
 import { Categoria } from 'src/productos/entities/categoria.entity';
 import { Producto } from 'src/productos/entities/producto.entity';
-import { PreguntasYRespuestas } from './entities/preguntas-respuestas';
+import { PreguntasYRespuestasDto } from './dto/pyr.dto';
+import { ApiOkResponse } from '@nestjs/swagger';
+
 
 @Controller('home')
 export class HomeController {
@@ -24,7 +26,8 @@ export class HomeController {
   }
 
   @Get('pyr')
-  mostrarPreguntasFrecuentes(): PreguntasYRespuestas[] {
+  @ApiOkResponse({type: PreguntasYRespuestasDto, isArray: true})
+  mostrarPreguntasFrecuentes(): PreguntasYRespuestasDto[] {
     return this.homeService.mostrasPreguntasFrecuentas();
   }
 }
