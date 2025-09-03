@@ -1,14 +1,32 @@
 import { Injectable, InternalServerErrorException } from "@nestjs/common";
 import { OfertaDto } from "./dto/oferta.dto";
 import { UltimosProductosCompradosDto } from "./dto/productos-comprados.dto";
+import { Producto } from "./entities/producto.entity";
+import { ProductoDto } from "./dto/producto.dto";
 
 @Injectable()
 export class PublicacionService {
+    listaProductos: ProductoDto[] = [];
     listaOfertas: OfertaDto[] = [];
     listaProductosComprados: UltimosProductosCompradosDto[] = [];
 
     constructor() { 
         this.inicializarOfertas();
+        this.inicializarProductosComprados();
+        this.inicializarProductos();
+    }
+
+    inicializarProductos() {
+        const elemento1 = new ProductoDto();
+
+        elemento1.nombre = 'Shampoo';
+        elemento1.descripcion = 'Artículo de aseo personal';
+        elemento1.enOferta = true;
+        elemento1.precio = 5900;
+        elemento1.proveedor = 'Lider'
+        elemento1.categoria = 'Aseo personal'
+
+        this.listaProductos.push(elemento1);
     }
 
     inicializarOfertas() {
@@ -50,8 +68,8 @@ export class PublicacionService {
 
     ///PUBLICACION///
     // filtrar por id 
-    getFiltroId(id: string) {
-        return `Filtrar por id de producto o servicio para obtener su detalle `
+    getFiltroId(id: string){
+        return this.listaProductos[0];
     }
 
     getOfertas() {

@@ -1,23 +1,41 @@
 import { Injectable } from "@nestjs/common";
-import { Producto } from "./entities/producto.entity";
 import { CategoriaService } from "./categoria.service";
+import { ProductosCatalogoDto } from "./dto/productos-catalogo.dto";
 
 @Injectable()
 export class CatalogoService {
-  private productos: Producto[] = [];
+  listaProductosEnCatalogo: ProductosCatalogoDto[] = [];
+  constructor(private readonly categoriaService: CategoriaService){
+    this.inicializarCatalogo();
+  }
 
-  constructor(private readonly categoriaService: CategoriaService){}
+  inicializarCatalogo() {
+    const elemento1 = new ProductosCatalogoDto();
+    const elemento2 = new ProductosCatalogoDto();
+
+    elemento1.nombreProducto = 'Bloqueador';
+    elemento1.precio = 5000;
+    elemento1.categoria = '1'
+    elemento1.tipo = 'producto'
+
+    elemento2.nombreProducto = 'Masaje capilar';
+    elemento2.precio = 30990;
+    elemento2.categoria = '2'
+    elemento2.tipo = 'servicio'
+
+    this.listaProductosEnCatalogo.push(elemento1, elemento2);
+  }
 
   ///CATALOGO///
   //  filtra el catalogo por categoria
-  getFiltroCategoria(categoriaId?: string) {
-    return this.categoriaService.getCategoriaId("1");
+  getFiltroCategoria(categoriaId?: string): ProductosCatalogoDto {
+    return this.listaProductosEnCatalogo[1];
   }
   //filtrar tipo
-  getFiltroTipo(tipo?: `producto` | `servicio`) {
-    return `Filtrar por Servicio o Producto ${tipo ?? '(vacío)'}`
+  getFiltroTipo(tipo?: `producto` | `servicio`): ProductosCatalogoDto {
+    return this.listaProductosEnCatalogo[1];
   }
-  getCatalogoTexto(texto?: string) {
-    return `Buscar en catálogo por texto: ${texto ?? '(vacío)'}`
+  getCatalogoTexto(texto?: string): ProductosCatalogoDto[] {
+    return this.listaProductosEnCatalogo;
   }
 }

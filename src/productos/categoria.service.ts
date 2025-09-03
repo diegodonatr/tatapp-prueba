@@ -25,10 +25,10 @@ export class CategoriaService {
     categoria1.iconoUrl = 'www.lider.cl';
     categoria1.orden = 1;
 
-    categoria1.id = '2';
-    categoria1.nombre = 'Hogar y Muebles';
-    categoria1.iconoUrl = 'www.jumbo.cl';
-    categoria1.orden = 2;
+    categoria2.id = '2';
+    categoria2.nombre = 'Hogar y Muebles';
+    categoria2.iconoUrl = 'www.jumbo.cl';
+    categoria2.orden = 2;
 
     this.listaCategorias.push(categoria1, categoria2);
   }
