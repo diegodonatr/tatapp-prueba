@@ -6,9 +6,9 @@ import { ProductoDto } from "./dto/producto.dto";
 
 @Injectable()
 export class PublicacionService {
-    listaProductos: ProductoDto[] = [];
-    listaOfertas: OfertaDto[] = [];
-    listaProductosComprados: UltimosProductosCompradosDto[] = [];
+    private listaProductos: ProductoDto[] = [];
+    private listaOfertas: OfertaDto[] = [];
+    private listaProductosComprados: UltimosProductosCompradosDto[] = [];
 
     constructor() { 
         this.inicializarOfertas();

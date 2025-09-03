@@ -7,6 +7,7 @@ import { CategoriaService } from './categoria.service';
 import { CategoriaDto } from './dto/categoria.dto';
 import { ApiOkResponse, ApiParam, ApiQuery } from '@nestjs/swagger';
 import { ProductoDto } from './dto/producto.dto';
+import { ReseniaDto } from './dto/resenia.dto';
 
 @Controller('productos')
 export class ProductosController {
@@ -65,7 +66,8 @@ export class ProductosController {
   /// RESEÑAS
   // GET /productos/:id/resenas?puntajeMin=3
   @Get(':id/resenas')
-  @ApiParam({name: 'id', type: String, description: 'id interno de la reseña'})
+  @ApiOkResponse({type: ReseniaDto, isArray: false})
+  @ApiParam({name: 'id', type: String, description: 'id del producto para obtener su reseña'})
   @ApiQuery({name: 'puntaje', type: Number, required: true, description: 'puntaje para filtrar reseña'})
   getResenia(@Param('id') id: string, @Query('puntaje') puntaje: number) {
     return this.reseniaService.getResenia(id, puntaje);
