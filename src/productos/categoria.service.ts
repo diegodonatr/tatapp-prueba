@@ -2,35 +2,45 @@ import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { UpdateProductoDto } from './dto/update-producto.dto';
 import { Categoria } from './entities/categoria.entity';
 import { Producto } from './entities/producto.entity';
+import { CategoriaDto } from './dto/categoria.dto';
 
 @Injectable()
 export class CategoriaService {
-  private productos: Producto[] = [];
-
-  constructor(){}
+  private listaCategorias: CategoriaDto[] =[];
+  
+  constructor(){
+    this.inicializarDummysCategorias();
+  }
 
   nombreModulo() {
     return 'Módulo: Productos';
   }
 
+  inicializarDummysCategorias() {
+    const categoria1 = new CategoriaDto();
+    const categoria2 = new CategoriaDto();
+
+    categoria1.id = '1';
+    categoria1.nombre = 'Salud y Belleza';
+    categoria1.iconoUrl = 'www.lider.cl';
+    categoria1.orden = 1;
+
+    categoria1.id = '2';
+    categoria1.nombre = 'Hogar y Muebles';
+    categoria1.iconoUrl = 'www.jumbo.cl';
+    categoria1.orden = 2;
+
+    this.listaCategorias.push(categoria1, categoria2);
+  }
+
   ///CATEGORIAS///
   //Mostrar todas las categorias
   getCategorias() {
-    const dummyCategorias: Categoria[] = [
-      new Categoria('1','Salud y Belleza','www.lider.cl',1234,true),
-      new Categoria('2','Hogar y Muebles','www.jumbo.cl',6789,false),
-    ];
-    return dummyCategorias;
-    // const categorias: Categoria[] = [];
-    // for (const producto of this.productos){
-    //   if (!categorias.includes(producto.categoria)){
-    //     categorias.push(producto.categoria)
-    //   }
-    // }
-    // return categorias;
+    return this.listaCategorias;
   }
-  getCategoriaId(id: string): Categoria | undefined {
-    return this.getCategorias().find(categoria => categoria.id === id);
+
+  getCategoriaId(id: string) {
+    return this.listaCategorias[1];
   }
 }
 

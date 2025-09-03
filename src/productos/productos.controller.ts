@@ -4,6 +4,8 @@ import { CatalogoService } from './catalogo.service';
 import { PublicacionService } from './publicacion.service';
 import { ReseniaService } from './resenia.service';
 import { CategoriaService } from './categoria.service';
+import { CategoriaDto } from './dto/categoria.dto';
+import { ApiParam, ApiQuery } from '@nestjs/swagger';
 
 @Controller('productos')
 export class ProductosController {
@@ -23,13 +25,14 @@ export class ProductosController {
   /// CATEGORÍAS
   // GET /productos/categorias
   @Get('categorias')
-  getCategorias() {
+  getCategorias(): CategoriaDto[] {
     return this.categoriaService.getCategorias();
   }
 
   /// CATÁLOGO (listado/búsqueda)
   // GET /productos/catalogo?categoriaId=...
   @Get('catalogo/:categoriaId')
+  @ApiQuery({name: 'origen', type: String, required: false, description: 'id de la categoría'})
   getFiltroCategoria(@Query('categoriaId') categoriaId?: string) {
     return this.catalogoService.getFiltroCategoria(categoriaId);
   }

@@ -1,11 +1,52 @@
 import { Injectable, InternalServerErrorException } from "@nestjs/common";
-import { Producto } from "./entities/producto.entity";
+import { OfertaDto } from "./dto/oferta.dto";
+import { UltimosProductosCompradosDto } from "./dto/productos-comprados.dto";
 
 @Injectable()
 export class PublicacionService {
-    private productos: Producto[] = [];
+    listaOfertas: OfertaDto[] = [];
+    listaProductosComprados: UltimosProductosCompradosDto[] = [];
 
-    constructor() { }
+    constructor() { 
+        this.inicializarOfertas();
+    }
+
+    inicializarOfertas() {
+        const oferta1 = new OfertaDto();
+        const oferta2 = new OfertaDto();
+        const oferta3 = new OfertaDto();
+
+        oferta1.nombre = 'Shampoo';
+        oferta1.precio = 10000;
+        oferta1. rebaja = '30%'
+
+        oferta2.nombre = 'Acondicionador';
+        oferta2.precio = 9000;
+        oferta2. rebaja = '40%'
+
+        oferta3.nombre = 'Tapsin';
+        oferta3.precio = 990;
+        oferta3. rebaja = '15%'
+
+        this.listaOfertas.push(oferta1, oferta2, oferta3);
+    }
+
+    inicializarProductosComprados() {
+        const producto1 = new UltimosProductosCompradosDto();
+        const producto2 = new UltimosProductosCompradosDto();
+
+        producto1.nombre = 'Paracetamol';
+        producto1.precio = 2000;
+        producto1.fechaCompra = new Date();
+
+        producto2.nombre = 'Cortauñas';
+        producto2.precio = 2500;
+        producto2.fechaCompra = new Date();
+
+        this.listaProductosComprados.push(producto1, producto2);
+
+        return this.listaProductosComprados;
+    }
 
     ///PUBLICACION///
     // filtrar por id 
@@ -14,16 +55,10 @@ export class PublicacionService {
     }
 
     getOfertas() {
-        return [{nombre: 'Shampoo', precio: 10000, rebaja: '30%'},
-                {nombre: 'Acondicionador', precio: 9000, rebaja: '40%'},
-                {nombre: 'Tapsin', precio: 990, rebaja: '15%'}
-        ];
+        return this.listaOfertas;
     }
 
-    getUltimosProductosComprados(){
-        return [{nombre: 'Paracetamol', precio: 2000, fechaCompra: new Date()},
-                {nombre: 'Cortauñas', precio: 2500, fechaCompra: new Date()},
-                {nombre: 'Algodón', precio: 990, fechaCompra: new Date()}
-        ];;
+    getUltimosProductosComprados(): UltimosProductosCompradosDto[] {
+        return this.listaProductosComprados;
     }
 }
