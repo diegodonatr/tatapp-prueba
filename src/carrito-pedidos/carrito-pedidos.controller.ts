@@ -1,6 +1,6 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { CarritoPedidosService } from './carrito-pedidos.service';
-import { CreateCarritoPedidoDto } from './dto/carrito.resumen.dto ';
+import { CreateCarritoPedidoDto } from './dto/carrito.resumen.dto';
 import { UpdateCarritoPedidoDto } from './dto/update-carrito-pedido.dto';
 import { CarritoAgregarDTO } from './dto/agregar.carrito.dto';
 import { CarritoActualizarCantidadDTO } from './dto/actualizar.carrito.dto';
