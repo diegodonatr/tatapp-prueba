@@ -3,12 +3,13 @@ import { HistorialPedidoDto } from './dto/historial-pedido.dto';
 
 @Injectable()
 export class PedidosService {
-    
-    ///PEDIDO///
-    // Listar pedidos (historial)
-    getPedidos(): HistorialPedidoDto[] {
-        let listaHistorialPedidos: HistorialPedidoDto[] = [];
+    private listaHistorialPedidos: HistorialPedidoDto[] = []
 
+    constructor(){
+        this.inicializarPedidos();
+    }
+
+    inicializarPedidos() {
         const historialDePedidos1 = new HistorialPedidoDto();
         const historialDePedidos2 = new HistorialPedidoDto();
 
@@ -20,14 +21,18 @@ export class PedidosService {
         historialDePedidos2.nombreProducto = 'Cortauñas'
         historialDePedidos2.precio = 4990;
 
-        listaHistorialPedidos.push(historialDePedidos1, historialDePedidos2);
+        this.listaHistorialPedidos.push(historialDePedidos1, historialDePedidos2);
+    }
 
-        return listaHistorialPedidos;
+    ///PEDIDO///
+    // Listar pedidos (historial)
+    getPedidos(): HistorialPedidoDto[] {
+        return this.listaHistorialPedidos;
     }
 
     // Detalle de un pedido
-    getPedidoDetalle(pedidoId: string) {
-        return `Mostrar detalle del pedido → pedidoId=${pedidoId}`;
+    getPedidoDetalle(pedidoId: string): HistorialPedidoDto {
+        return this.listaHistorialPedidos[1];
     }
 
     //Repetir pedido (reordenar)

@@ -8,6 +8,7 @@ import { PedidosService } from './pedidos.service';
 import { CheckoutService } from './checkout.service';
 import { ApiBody, ApiOkResponse, ApiParam } from '@nestjs/swagger';
 import { HistorialPedidoDto } from './dto/historial-pedido.dto';
+import { PedidoResumenDTO } from './dto/pedido.resumen.dto';
 
 @Controller('carrito-pedidos')
 export class CarritoPedidosController {
@@ -60,7 +61,9 @@ export class CarritoPedidosController {
 
   // HU5: Detalle
   @Get('historial/:pedidoId')
-  getPedidoDetalle(@Param('pedidoId') pedidoId: string) {
+  @ApiParam({name: 'pedidoId', type: String, description: 'id interno del pedido'})
+  @ApiOkResponse({type: HistorialPedidoDto})
+  getPedidoDetalle(@Param('pedidoId') pedidoId: string): HistorialPedidoDto {
     return this.pedidoService.getPedidoDetalle(pedidoId);
   }
 
@@ -73,7 +76,8 @@ export class CarritoPedidosController {
   //CHECKOUT
  //  Mostrar carrito
   @Get('resumen')
-  getResumenCarrito() {
+  @ApiOkResponse({type: PedidoResumenDTO})
+  getResumenCarrito(): PedidoResumenDTO {
     return this.checkoutService.getResumenCarrito();
   }
 }

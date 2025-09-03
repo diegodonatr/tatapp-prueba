@@ -11,7 +11,7 @@ import { PreguntasYRespuestasDto } from './dto/pyr.dto';
 
 @Injectable()
 export class HomeService {
-  preguntasYRespuestas: PreguntasYRespuestasDto[] = [];
+  private preguntasYRespuestas: PreguntasYRespuestasDto[] = [];
   constructor(
     private readonly categoriaService: CategoriaService,
     private readonly catalogoService: CatalogoService,
