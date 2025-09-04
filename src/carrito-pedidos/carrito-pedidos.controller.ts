@@ -19,7 +19,7 @@ export class CarritoPedidosController {
   ) { }
   @ApiOperation({summary: 'Carrito y Pedidos'})
   @Get()
-  getnombre() {
+  getNombre() {
     return this.carritoPedidosService.nombreModulo();
   }
   ///CARRITO///
@@ -34,6 +34,7 @@ export class CarritoPedidosController {
   // Actualizar cantidad
   @Patch('items/:publicacionId')
   @ApiOperation({summary: 'Actualizar la cantidad de un producto/servicio en el carrito'})
+  @ApiParam({ name: 'publicacionId', type: String, description: 'id de la publicación' })
   actualizarCantidad(
     @Param('publicacionId') publicacionId: string,
     @Body() dto: CarritoActualizarCantidadDTO,
@@ -44,6 +45,7 @@ export class CarritoPedidosController {
   // Eliminar ítem
   @Delete('items/:publicacionId')
   @ApiOperation({summary: 'Eliminar un producto/servicio del carrito'})
+  @ApiParam({ name: 'publicacionId', type: String, description: 'id de la publicación' })
   eliminar(@Param('publicacionId') publicacionId: string) {
     return this.carritoPedidosService.eliminar(publicacionId);
   }
