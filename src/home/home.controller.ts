@@ -19,18 +19,21 @@ export class HomeController {
   }
 
   @Get('ofertas')
+  @ApiOperation({summary: 'Mostrar las ofertas de los productos'})
   @ApiOkResponse({type: OfertaDto, isArray: true})
   mostrarOfertas(): OfertaDto[] {
     return this.homeService.mostrarOfertas();
   }
 
   @Get('ultimos-productos')
+  @ApiOperation({summary: 'Mostrar los últimos productos comprados'})
   @ApiOkResponse({type: UltimosProductosCompradosDto, isArray: true})
   mostrarUltimosProductosComprados(): UltimosProductosCompradosDto[]{
     return this.homeService.mostrarUltimosProductosComprados();
   }
 
   @Get('pyr')
+  @ApiOperation({summary: 'Mostrar las preguntas frecuentes'})
   @ApiOkResponse({type: PreguntasYRespuestasDto, isArray: true})
   mostrarPreguntasFrecuentes(): PreguntasYRespuestasDto[] {
     return this.homeService.mostrasPreguntasFrecuentas();

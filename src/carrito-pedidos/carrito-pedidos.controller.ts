@@ -25,6 +25,7 @@ export class CarritoPedidosController {
   ///CARRITO///
    // :Agregar publicación/servicio
   @Post('items')
+  @ApiOperation({summary: 'Agregar publicación/servicio al carrito'})
   @ApiBody({type: CarritoAgregarDTO})
   agregar(@Body() dto: CarritoAgregarDTO) {
     return this.carritoPedidosService.agregar(dto);
@@ -32,6 +33,7 @@ export class CarritoPedidosController {
 
   // Actualizar cantidad
   @Patch('items/:publicacionId')
+  @ApiOperation({summary: 'Actualizar la cantidad de un producto/servicio en el carrito'})
   actualizarCantidad(
     @Param('publicacionId') publicacionId: string,
     @Body() dto: CarritoActualizarCantidadDTO,
@@ -41,12 +43,15 @@ export class CarritoPedidosController {
 
   // Eliminar ítem
   @Delete('items/:publicacionId')
+  @ApiOperation({summary: 'Eliminar un producto/servicio del carrito'})
   eliminar(@Param('publicacionId') publicacionId: string) {
     return this.carritoPedidosService.eliminar(publicacionId);
   }
 
   // Vaciar carrito
   @Delete()
+  @ApiOperation({summary: 'Vaciar el carrito'})
+  @ApiOkResponse({type: CreateCarritoPedidoDto})
   limpiar() {
     return this.carritoPedidosService.limpiar();
   }
@@ -54,6 +59,7 @@ export class CarritoPedidosController {
   ///PEDIDO///
   // HU5: Historial
   @Get('historial')
+  @ApiOperation({summary: 'Ver el historial de pedidos realizados'})  
   @ApiOkResponse({type: HistorialPedidoDto})
   getPedidos() {
     return this.pedidoService.getPedidos();
@@ -61,6 +67,7 @@ export class CarritoPedidosController {
 
   // HU5: Detalle
   @Get('historial/:pedidoId')
+  @ApiOperation({summary: 'Ver el detalle de un pedido pasado'})
   @ApiParam({name: 'pedidoId', type: String, description: 'id interno del pedido'})
   @ApiOkResponse({type: HistorialPedidoDto})
   getPedidoDetalle(@Param('pedidoId') pedidoId: string): HistorialPedidoDto {
@@ -69,6 +76,7 @@ export class CarritoPedidosController {
 
   // HU5: Repetir pedido
   @Post('historial/:pedidoId/reordenar')
+  @ApiOperation({summary: 'Repetir un pedido pasado'})
   reordenar(@Param('pedidoId') pedidoId: string) {
     return this.pedidoService.reordenar(pedidoId);
   }
@@ -76,6 +84,7 @@ export class CarritoPedidosController {
   //CHECKOUT
  //  Mostrar carrito
   @Get('resumen')
+  @ApiOperation({summary: 'Mostrar el checkout del carrito'})
   @ApiOkResponse({type: PedidoResumenDTO})
   getResumenCarrito(): PedidoResumenDTO {
     return this.checkoutService.getResumenCarrito();
