@@ -19,7 +19,7 @@ export class ProductosController {
    private readonly mapaService: MapaService
   ) { }
 
-  @ApiOperation({summary: 'Este modulo realiza las siguientes funciones en el porductos: mostrar categorias, catalogo, tipo (produto/servicio), buscar, detalles, reseñas y ubicacion en mapa de productos/servicios'})
+  @ApiOperation({summary: 'Productos y Servicios'})
   
   @Get()
   getNombreModulo() {
@@ -29,6 +29,7 @@ export class ProductosController {
   /// CATEGORÍAS
   // GET /productos/categorias
   @Get('categorias')
+  @ApiOperation({summary: 'Mostrar las categorías de los productos'})
   @ApiOkResponse({ type: CategoriaDto, isArray: true })
   getCategorias(): CategoriaDto[] {
     return this.categoriaService.getCategorias();
@@ -37,6 +38,7 @@ export class ProductosController {
   /// CATÁLOGO (listado/búsqueda)
   // GET /productos/catalogo?categoriaId=...
   @Get('catalogo/:categoriaId')
+  @ApiOperation({summary: 'Filtrar productos por categoría'})
   @ApiQuery({ name: 'categoriaId', type: String, required: false, description: 'id de la categoría' })
   getFiltroCategoria(@Query('categoriaId') categoriaId?: string) {
     return this.catalogoService.getFiltroCategoria(categoriaId);
@@ -44,6 +46,7 @@ export class ProductosController {
 
   // GET /productos/catalogo/tipo?tipo=producto|servicio
   @Get('catalogo/tipo')
+  @ApiOperation({summary: 'Filtrar productos por tipo: producto o servicio'})
   @ApiQuery({ name: 'tipo', type: String, required: false, description: 'categoria para filtrar' })
   getFiltroTipo(@Query('tipo') tipo?: 'producto' | 'servicio') {
     return this.catalogoService.getFiltroTipo(tipo);
@@ -51,6 +54,7 @@ export class ProductosController {
 
   // GET /productos/catalogo/buscar?texto=...
   @Get('catalogo/buscar/:texto')
+  @ApiOperation({summary: 'Buscar productos por texto'})
   @ApiQuery({ name: 'categoriaId', type: String, required: false, description: 'id de la categoría' })
   getFiltroProducto(@Query('texto') texto?: string) {
     return this.catalogoService.getCatalogoTexto(texto);
@@ -59,6 +63,7 @@ export class ProductosController {
   /// DETALLE 
   // GET /productos/:id
   @Get(':id')
+  @ApiOperation({summary: 'Obtener el detalle de un producto o servicio por su id'})
   @ApiOkResponse({ type: ProductoDto, isArray: false })
   @ApiParam({ name: 'id', type: String, description: 'id interno del producto o servicio' })
   getDetalle(@Param('id') id: string): ProductoDto {
@@ -68,6 +73,7 @@ export class ProductosController {
   /// RESEÑAS
   // GET /productos/:id/resenas?puntajeMin=3
   @Get(':id/resenas')
+  @ApiOperation({summary: 'Obtener las reseñas de un producto o servicio,'})
   @ApiOkResponse({ type: ReseniaDto, isArray: false })
   @ApiParam({ name: 'id', type: String, description: 'id del producto para obtener su reseña' })
   @ApiQuery({ name: 'puntaje', type: Number, required: true, description: 'puntaje para filtrar reseña' })
@@ -77,11 +83,13 @@ export class ProductosController {
 
   //Mapa
   @Get(`mapa`)
+  @ApiOperation({summary: 'Obtener las categorías del mapa'})
   getCategoriasMapa() {
     return this.mapaService.getCategoriasMapa();
   }
 
   @Get('mapa/:id')
+  @ApiOperation({summary: 'Obtener una categoría del mapa por su id'})
   getCategoriaId(@Param('id') id: string) {
     return this.mapaService.getCategoriaIdMapa(id);
   }

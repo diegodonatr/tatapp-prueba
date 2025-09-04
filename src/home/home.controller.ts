@@ -11,7 +11,7 @@ import { UltimosProductosCompradosDto } from 'src/productos/dto/productos-compra
 export class HomeController {
   constructor(private readonly homeService: HomeService) {}
 
-    @ApiOperation({summary: 'Este modulo realiza las siguientes funciones en el Home: mostrar categorias, ofertas, ultimos productos compradooos y preguntas freecuentes'})
+  @ApiOperation({summary: 'Mostrar Categorías'})
   @Get('categorias')
   @ApiOkResponse({type: CategoriaDto, isArray: true})
   mostrarCategorias(): CategoriaDto[] {

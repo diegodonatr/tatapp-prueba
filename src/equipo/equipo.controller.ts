@@ -11,7 +11,7 @@ export class EquipoController {
   constructor(private readonly equipoService: EquipoService) { }
 
   @Get()
-  @ApiOperation({summary: 'Obtener el nombre del módulo'})
+  @ApiOperation({summary: 'Nombre del módulo'})
   getNombreModulo() {
     return this.equipoService.getNombreModulo();
   }
