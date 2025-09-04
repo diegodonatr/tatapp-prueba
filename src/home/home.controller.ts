@@ -1,9 +1,7 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get } from '@nestjs/common';
 import { HomeService } from './home.service';
-import { Categoria } from 'src/productos/entities/categoria.entity';
-import { Producto } from 'src/productos/entities/producto.entity';
 import { PreguntasYRespuestasDto } from './dto/pyr.dto';
-import { ApiOkResponse } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
 import { CategoriaDto } from 'src/productos/dto/categoria.dto';
 import { OfertaDto } from 'src/productos/dto/oferta.dto';
 import { UltimosProductosCompradosDto } from 'src/productos/dto/productos-comprados.dto';
@@ -13,6 +11,7 @@ import { UltimosProductosCompradosDto } from 'src/productos/dto/productos-compra
 export class HomeController {
   constructor(private readonly homeService: HomeService) {}
 
+    @ApiOperation({summary: 'Este modulo realiza las siguientes funciones en el Home: mostrar categorias, ofertas, ultimos productos compradooos y preguntas freecuentes'})
   @Get('categorias')
   @ApiOkResponse({type: CategoriaDto, isArray: true})
   mostrarCategorias(): CategoriaDto[] {

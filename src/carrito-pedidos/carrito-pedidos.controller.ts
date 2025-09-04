@@ -6,7 +6,7 @@ import { CarritoAgregarDTO } from './dto/agregar.carrito.dto';
 import { CarritoActualizarCantidadDTO } from './dto/actualizar.carrito.dto';
 import { PedidosService } from './pedidos.service';
 import { CheckoutService } from './checkout.service';
-import { ApiBody, ApiOkResponse, ApiParam } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiParam } from '@nestjs/swagger';
 import { HistorialPedidoDto } from './dto/historial-pedido.dto';
 import { PedidoResumenDTO } from './dto/pedido.resumen.dto';
 
@@ -17,7 +17,7 @@ export class CarritoPedidosController {
     private readonly pedidoService: PedidosService,
     private readonly checkoutService: CheckoutService
   ) { }
-
+  @ApiOperation({summary: 'Este modulo realiza las siguientes funciones en el carrito: agregar un producto/servicio, actualizar carrito, eliminar algun producto/servicio, vaciar carrito, ver historial de pedidos, ver detalle de pedidos pasados, repetir un pedido y mostrar el checkout del carrito'})
   @Get()
   getnombre() {
     return this.carritoPedidosService.nombreModulo();
