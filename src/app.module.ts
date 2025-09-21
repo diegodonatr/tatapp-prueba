@@ -5,9 +5,15 @@ import { EquipoModule } from './equipo/equipo.module';
 import { ProductosModule } from './productos/productos.module';
 import { CarritoPedidosModule } from './carrito-pedidos/carrito-pedidos.module';
 import { HomeModule } from './home/home.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [EquipoModule, ProductosModule, CarritoPedidosModule, HomeModule],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: ['.env']
+    }),
+    EquipoModule, ProductosModule, CarritoPedidosModule, HomeModule],
   controllers: [AppController],
   providers: [AppService],
 })

@@ -5,6 +5,7 @@ import { EquipoModule } from './equipo/equipo.module';
 import { ProductosModule } from './productos/productos.module';
 import { CarritoPedidosModule } from './carrito-pedidos/carrito-pedidos.module';
 import { HomeModule } from './home/home.module';
+import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -64,6 +65,9 @@ async function bootstrap() {
   });
   SwaggerModule.setup('api/home', app, homeDocument);
 
-  await app.listen(process.env.PORT ?? 3000);
+  const configService = app.get(ConfigService);
+  const port : number = configService.get<number>('PORT') || 3000;
+  console.log(port);
+  await app.listen(port);
 }
 bootstrap();
