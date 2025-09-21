@@ -4,11 +4,17 @@ import { areasEquipo } from './enum/areas-equipo.enum';
 import { Integrante } from './entities/integrante.entity';
 import { InformacionEquipoDTO } from './dto/equipo.dto';
 import { EcommerceDto } from './dto/ecommerce.dto';
-import { ApiOperation } from '@nestjs/swagger';
+import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 
 @Controller('equipo')
 export class EquipoController {
   constructor(private readonly equipoService: EquipoService) { }
+
+  @ApiResponse({status:400, description: 'Bad Request'})
+  @ApiResponse({status:401, description: 'Unauthorized'})
+  @ApiResponse({status:403, description: 'Forbidden.'})
+  @ApiResponse({status:404, description: 'Not Found'})
+  @ApiResponse({status:500, description: 'Internal Server Error'})
 
   @Get()
   @ApiOperation({summary: 'Nombre del módulo'})

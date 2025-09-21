@@ -5,9 +5,11 @@ import { EquipoModule } from './equipo/equipo.module';
 import { ProductosModule } from './productos/productos.module';
 import { CarritoPedidosModule } from './carrito-pedidos/carrito-pedidos.module';
 import { HomeModule } from './home/home.module';
+import { RequestInterceptorInterceptor } from './request-interceptor/request-interceptor.interceptor';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.useGlobalInterceptors(new RequestInterceptorInterceptor());
 
   // MÓDULO EQUIPO
   const equipoConfig = new DocumentBuilder()

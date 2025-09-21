@@ -1,7 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { HomeService } from './home.service';
 import { PreguntasYRespuestasDto } from './dto/pyr.dto';
-import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { CategoriaDto } from 'src/productos/dto/categoria.dto';
 import { OfertaDto } from 'src/productos/dto/oferta.dto';
 import { UltimosProductosCompradosDto } from 'src/productos/dto/productos-comprados.dto';
@@ -10,7 +10,12 @@ import { UltimosProductosCompradosDto } from 'src/productos/dto/productos-compra
 @Controller('home')
 export class HomeController {
   constructor(private readonly homeService: HomeService) {}
-
+  
+  @ApiResponse({status:400, description: 'Bad Request'})
+  @ApiResponse({status:401, description: 'Unauthorized'})
+  @ApiResponse({status:403, description: 'Forbidden.'})
+  @ApiResponse({status:404, description: 'Not Found'})
+  @ApiResponse({status:500, description: 'Internal Server Error'})
   @ApiOperation({summary: 'Mostrar Categorías'})
   @Get('categorias')
   @ApiOkResponse({type: CategoriaDto, isArray: true})
