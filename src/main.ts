@@ -10,11 +10,30 @@ import { ConfigService } from '@nestjs/config';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // VARIABLES INICIALES
+  const configService: ConfigService = app.get(ConfigService);
+  const pkg = require('../package.json');
+
+  //OBTENER AMBIENTE
+  const environment = configService.get<string>('NODE_ENV');
+
+  //OBTENER DATOS DESDE EL PACKAGE.JSON
+  const nombreProyecto = pkg.name;
+  const descripcionProyecto = pkg.description;
+  const versionProyecto = pkg.version;
+  const conctactoProyectoName = pkg.author.name;
+  const contactoProyectoUrl = pkg.author.url;
+  const contactoProyectoEmail = pkg.author.email;
+  const licenciaProyecto = pkg.license;
+
+
   // MÓDULO EQUIPO
   const equipoConfig = new DocumentBuilder()
-  .setTitle('API Tatapp Módulo Equipo')
-  .setDescription('API REST para aplicación Tatapp')
-  .setVersion('1.0.0')
+  .setTitle(`${nombreProyecto} - EQUIPO (${environment})`)
+  .setDescription(descripcionProyecto)
+  .setContact(conctactoProyectoName, contactoProyectoUrl, contactoProyectoEmail)
+  .setVersion(versionProyecto)
+  .setLicense(licenciaProyecto, '')
   .addTag('api-tatapp')
   .build();
 
@@ -26,9 +45,11 @@ async function bootstrap() {
 
   // MÓDULO PRODUCTOS
   const productosConfig = new DocumentBuilder()
-  .setTitle('API Tatapp Módulo Productos')
-  .setDescription('API REST para aplicación Tatapp')
-  .setVersion('1.0.0')
+  .setTitle(`${nombreProyecto} - PRODUCTOS (${environment})`)
+  .setDescription(descripcionProyecto)
+  .setContact(conctactoProyectoName, contactoProyectoUrl, contactoProyectoEmail)
+  .setVersion(versionProyecto)
+  .setLicense(licenciaProyecto, '')
   .addTag('api-tatapp')
   .build();
 
@@ -40,9 +61,11 @@ async function bootstrap() {
 
   // MÓDULO CARRITO
   const carritoConfig = new DocumentBuilder()
-  .setTitle('API Tatapp Módulo Carrito')
-  .setDescription('API REST para aplicación Tatapp')
-  .setVersion('1.0.0')
+  .setTitle(`${nombreProyecto} - CARRITO (${environment})`)
+  .setDescription(descripcionProyecto)
+  .setContact(conctactoProyectoName, contactoProyectoUrl, contactoProyectoEmail)
+  .setVersion(versionProyecto)
+  .setLicense(licenciaProyecto, '')
   .addTag('api-tatapp')
   .build();
 
@@ -54,9 +77,11 @@ async function bootstrap() {
 
   // MÓDULO HOME
   const homeConfig = new DocumentBuilder()
-  .setTitle('API Tatapp Módulo Home')
-  .setDescription('API REST para aplicación Tatapp')
-  .setVersion('1.0.0')
+  .setTitle(`${nombreProyecto} - HOME (${environment})`)
+  .setDescription(descripcionProyecto)
+  .setContact(conctactoProyectoName, contactoProyectoUrl, contactoProyectoEmail)
+  .setVersion(versionProyecto)
+  .setLicense(licenciaProyecto, '')
   .addTag('api-tatapp')
   .build();
 
@@ -65,9 +90,7 @@ async function bootstrap() {
   });
   SwaggerModule.setup('api/home', app, homeDocument);
 
-  const configService = app.get(ConfigService);
   const port : number = configService.get<number>('PORT') || 3000;
-  console.log(port);
   await app.listen(port);
 }
 bootstrap();

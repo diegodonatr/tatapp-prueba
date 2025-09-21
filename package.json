@@ -1,8 +1,13 @@
 {
-  "name": "tatapp-backend",
+  "name": "tatapp",
+  "group-name": "Célula Dante",
   "version": "0.0.1",
-  "description": "",
-  "author": "",
+  "description": "Proyecto e-commerce. Conectando experiencias memorables",
+  "author": {
+    "name": "Célula Dante - Equipo Backend",
+    "email": "diegodonatr@gmail.com",
+    "url" : "https://github.com/diegodonatr"
+  },
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
