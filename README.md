@@ -1,98 +1,177 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+## Tatapp
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Este proyecto corresponde a un **API RESTful** desarrollada con **Nest JS**, la cual permite acceder a los servicios de datos disponibles de la aplicación Tatapp.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Contenidos
+1. [Requisitos Previos](#requisitos-previos)
+2. [Instalación](#instalacion)
+3. [Configuración](#configuracion)
+4. [Ejecución - Desarrollo](#ejecucion-desarrollo)
+5. [Ejecución - Producción](#ejecucion-produccion)
+6. [Estructura del Proyecto](#estructura-del-proyecto)
+7. [Documentación de la API](#documentacion-api)
+8. [Flujo de Trabajo](#flujo-trabajo)
+9. [Contacto](#contacto)
 
-## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Requisitos Previos
 
-## Project setup
+Para ejecutar el proyecto, asegúrate de contar con **Node JS** en al menos v22.
+
+## Instalación
+
+Para instalar y ejecutar el proyecto, sigue los siguientes pasos:
+
+1. Clona el repositorio en tu computador
+
+```bash
+$ git clone https://github.com/bootcamp-uchile-2025/grupo-1-backend.git
+```
+
+2. Entra al directorio del repositorio clonado
+
+```bash
+$ cd grupo-1-backend
+```
+
+3. Instala las dependencias necesarias
 
 ```bash
 $ npm install
 ```
+¡Listo! El proyecto debería estar instalado en tu computador. Ahora se deben configurar algunas cosas.
 
-## Compile and run the project
+## Configuración
+
+1. Se deben completar las siguientes variables de entorno:
+- PORT
+- HOST
+- NODE_ENV
+
+2. Completar valores de estas variables de entorno en archivo .env:
+- PORT: Indicar puerto, por ejemplo **4000**.
+- HOST: Para ejecutar de forma local, indicar **localhost**
+- NODE_ENV: De momento, el proyecto se encuentra en desarrollo, por lo que sólo se encuentra disponible el entorno **development**.
+
+## Ejecución
+
+Para ejeecutar el proyecto en modo desarrollo o producción (aún no disponible), se debe ejecutar los siguientes comandos:
+
 
 ```bash
-# development
+# ENTORNO DESARROLLO
 $ npm run start
 
-# watch mode
+# ENTORNO DESARROLLO - MODO DE OBSERVACIÓN
 $ npm run start:dev
 
-# production mode
+# ENTORNO DE PRODUCCIÓN (NO DISPONIBLE)
 $ npm run start:prod
 ```
 
-## Run tests
+## Estructura del Proyecto
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+C:.
+│   .env
+│   .env.example
+│   .gitignore
+│   .prettierrc
+│   eslint.config.mjs
+│   nest-cli.json
+│   package-lock.json
+│   package.json
+│   README.md
+│   tsconfig.build.json
+│   tsconfig.json
+│
+└───src
+    │   main.ts
+    │   app.module.ts
+    │   app.controller.ts
+    │   app.service.ts
+    │
+    ├───carrito-pedidos
+    │   │   carrito-pedidos.controller.ts
+    │   │   carrito-pedidos.module.ts
+    │   │   carrito-pedidos.service.ts
+    │   │   checkout.service.ts
+    │   │   pedidos.service.ts
+    │   │
+    │   ├───dto
+    │   └───entities
+    │
+    ├───equipo
+    │   │   equipo.controller.ts
+    │   │   equipo.module.ts
+    │   │   equipo.service.ts
+    │   │
+    │   ├───dto
+    │   ├───entities
+    │   └───enum
+    │
+    ├───home
+    │   │   home.controller.ts
+    │   │   home.module.ts
+    │   │   home.service.ts
+    │   │
+    │   ├───dto
+    │   └───entities
+    │
+    ├───productos
+    │   │   productos.controller.ts
+    │   │   productos.module.ts
+    │   │   productos.services.ts
+    │   │   catalogo.service.ts
+    │   │   categoria.service.ts
+    │   │   mapa.service.ts
+    │   │   publicacion.service.ts
+    │   │   resenia.service.ts
+    │   │
+    │   ├───dto
+    │   └───entities
+    │
+    ├───common
+    │   ├───interceptors
+    │   │       request-interceptor.interceptor.ts
+    │   └───middleware
+    │           tata.middleware.ts
+    │
+    └───shared
 ```
+## Documentación de la API (Swagger)
 
-## Deployment
+Puedes acceder a la documentación de la API en Swagger una vez que inicies el servidor.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Los links de Swagger son:
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+- Módulo Home: http://localhost:4000/api/home
+- Módulo Equipo: http://localhost:4000/api/equipo
+- Módulo Productos: http://localhost:4000/api/productos
+- Módulo Carrito: http://localhost:4000/api/carrito
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+Obs: Se asume PORT=4000 para este ejemplo.
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
 
-## Resources
+## Flujo de trabajo para desarrollo
 
-Check out a few resources that may come in handy when working with NestJS:
+En este proyecto, seguimos un flujo de trabajo basado en ramas para el desarrollo de nuevas características y corrección de errores.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+#### Branch Principal
+La rama principal de este proyecto es main. Esta rama contiene la última versión estable del proyecto y no debe modificarse directamente.
 
-## Support
+#### Creación de Branches para Desarrollo
+Cuando se desarrolla una nueva funcionalidad o se corrige un error, es necesario crear una rama específica para ello, derivada de main.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+#### Integración a Producción
+Una vez completados los cambios en tu rama, crea un Pull Request (PR) hacia la rama main para revisión. El PR debe contener una descripción clara de los cambios y cualquier
+instrucción necesaria para probarlos.
 
-## Stay in touch
+## Contacto
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Esta API fue desarrollada por el equipo Backend de la Célula Dante. En caso de cualquier duda, comentario o sugerencia, favor contactar a cualquiera de los integrantes del área Backend:
 
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- Diego Donat (https://github.com/diegodonatr)
+- Andrés Jara (https://github.com/vAndresJara)
+- Valentina Villanueva (https://github.com/ValentinaConstanza)
+- Ermin Volke (https://github.com/Ermin2025)
