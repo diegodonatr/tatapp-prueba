@@ -4,7 +4,7 @@ import { PublicacionService } from './publicacion.service';
 import { ReseniaService } from './resenia.service';
 import { CategoriaService } from './categoria.service';
 import { CategoriaDto } from './dto/categoria.dto';
-import { ApiOkResponse, ApiOperation, ApiParam, ApiQuery } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiParam, ApiQuery, ApiResponse } from '@nestjs/swagger';
 import { ProductoDto } from './dto/producto.dto';
 import { ReseniaDto } from './dto/resenia.dto';
 import { MapaService } from './mapa.service';
@@ -18,6 +18,11 @@ export class ProductosController {
     private readonly reseniaService: ReseniaService,
    private readonly mapaService: MapaService
   ) { }
+  @ApiResponse({status:400, description: 'Bad Request'})
+  @ApiResponse({status:401, description: 'Unauthorized'})
+  @ApiResponse({status:403, description: 'Forbidden.'})
+  @ApiResponse({status:404, description: 'Not Found'})
+  @ApiResponse({status:500, description: 'Internal Server Error'})
 
   @ApiOperation({summary: 'Productos y Servicios'})
   
@@ -28,6 +33,7 @@ export class ProductosController {
 
   /// CATEGORÍAS
   // GET /productos/categorias
+  @ApiResponse({status:400,description:'Bad Request'})
   @Get('categorias')
   @ApiOperation({summary: 'Mostrar las categorías de los productos'})
   @ApiOkResponse({ type: CategoriaDto, isArray: true })
@@ -45,6 +51,7 @@ export class ProductosController {
   }
 
   // GET /productos/catalogo/tipo?tipo=producto|servicio
+
   @Get('catalogo/tipo')
   @ApiOperation({summary: 'Filtrar productos por tipo: producto o servicio'})
   @ApiQuery({ name: 'tipo', type: String, required: false, description: 'categoria para filtrar' })
@@ -88,6 +95,7 @@ export class ProductosController {
     return this.mapaService.getCategoriasMapa();
   }
 
+  //Mapa por id
   @Get('mapa/:id')
   @ApiOperation({summary: 'Obtener una categoría del mapa por su id'})
   @ApiParam({ name: 'id', type: String, description: 'id de la categoría' })

@@ -6,7 +6,7 @@ import { CarritoAgregarDTO } from './dto/agregar.carrito.dto';
 import { CarritoActualizarCantidadDTO } from './dto/actualizar.carrito.dto';
 import { PedidosService } from './pedidos.service';
 import { CheckoutService } from './checkout.service';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiParam } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
 import { HistorialPedidoDto } from './dto/historial-pedido.dto';
 import { PedidoResumenDTO } from './dto/pedido.resumen.dto';
 
@@ -17,6 +17,12 @@ export class CarritoPedidosController {
     private readonly pedidoService: PedidosService,
     private readonly checkoutService: CheckoutService
   ) { }
+  @ApiResponse({status:400, description: 'Bad Request'})
+  @ApiResponse({status:401, description: 'Unauthorized'})
+  @ApiResponse({status:403, description: 'Forbidden.'})
+  @ApiResponse({status:404, description: 'Not Found'})
+  @ApiResponse({status:500, description: 'Internal Server Error'})
+
   @ApiOperation({summary: 'Carrito y Pedidos'})
   @Get()
   getNombre() {
