@@ -6,9 +6,11 @@ import { ProductosModule } from './productos/productos.module';
 import { CarritoPedidosModule } from './carrito-pedidos/carrito-pedidos.module';
 import { HomeModule } from './home/home.module';
 import { RequestInterceptorInterceptor } from './request-interceptor/request-interceptor.interceptor';
+import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.useGlobalInterceptors(new RequestInterceptorInterceptor());
 
   // VARIABLES INICIALES
   const configService: ConfigService = app.get(ConfigService);
