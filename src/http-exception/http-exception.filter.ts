@@ -1,7 +1,7 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException } from '@nestjs/common';
 import { Response, Request } from 'express';
 
-@Catch()
+@Catch(HttpException)
 export class HttpExceptionFilter implements ExceptionFilter {
   catch(exception: HttpException, host: ArgumentsHost) {
 
@@ -23,14 +23,15 @@ export class HttpExceptionFilter implements ExceptionFilter {
       message = Array.isArray(msg) ? msg[0] : msg;
     }
 
-    console.log(' RequestId:', request['requestId'] || 'no-id');
-    console.log('Código de error:', statusCode);
-    console.log('Mensaje:', exceptionResponse);
+    console.log('--------HttpExceptionFilter--------')
+    console.log('RequestId: ', request['requestId'] || 'no-id');
+    console.log('Código de error: ', statusCode);
+    console.log('Mensaje: ', message);
 
     response.status(statusCode).json({
       requestId: request['requestId'] || null,
       statusCode,
-      message: exceptionResponse,
+      message,
       path: request.url,
       timestamp: new Date().toISOString(),
     });
