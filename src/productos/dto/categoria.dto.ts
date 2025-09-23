@@ -1,15 +1,37 @@
-import { ApiProperty } from "@nestjs/swagger"
+import { ApiProperty } from "@nestjs/swagger";
+import { IsString, IsNotEmpty, IsUrl, IsInt, Min } from "class-validator";
 
 export class CategoriaDto {
-    @ApiProperty({example: '1', description: 'id de la categoria'})
-    id: string
+  @ApiProperty({
+    example: '1',
+    description: 'Id de la categoría',
+  })
+  @IsString({ message: 'El id debe ser un texto' })
+  @IsNotEmpty({ message: 'El id no puede estar vacío' })
+  id: string;
 
-    @ApiProperty({example: 'Aseo Personal', description: 'nombre de la categoría'})
-    nombre: string
+  @ApiProperty({
+    example: 'Aseo Personal',
+    description: 'Nombre de la categoría',
+  })
+  @IsString({ message: 'El nombre debe ser un texto' })
+  @IsNotEmpty({ message: 'El nombre no puede estar vacío' })
+  nombre: string;
 
-    @ApiProperty({example: 'https://www.fotos.com/foto1', description: 'url del icono del producto'})
-    iconoUrl: string
+  @ApiProperty({
+    example: 'https://www.fotos.com/foto1',
+    description: 'URL del icono de la categoría',
+  })
+  @IsUrl({}, { message: 'El iconoUrl debe ser una URL válida' })
+  @IsNotEmpty({ message: 'El iconoUrl no puede estar vacío' })
+  iconoUrl: string;
 
-    @ApiProperty({example: 1, description: 'sirve para ordenar los productos'})
-    orden: number
+  @ApiProperty({
+    example: 1,
+    description: 'Número que sirve para ordenar los productos',
+    minimum: 1,
+  })
+  @IsInt({ message: 'El orden debe ser un número entero' })
+  @Min(1, { message: 'El orden debe ser mayor o igual a 1' })
+  orden: number;
 }
