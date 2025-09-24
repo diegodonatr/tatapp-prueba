@@ -9,18 +9,17 @@ export class RequestInterceptorInterceptor implements NestInterceptor {
 
     // Flujo de entrada
     console.log('-----------Interceptor Entrada-----------')
-    console.log('Valor de requestId:', request['requestId']);
-    console.log('Path:', request.originalUrl);
-    console.log('Metodo HTTP:', request.method);
+    console.log('req_id: ', request['requestId']);
+    console.log(`${request.method} - ${request.originalUrl}`);
      if (request.body){
-          console.log('Body:', request.body);
+          console.log(request.body);
      }
     
     return next.handle().pipe(
       map((value)=>{
         console.log('-----------Interceptor Salida-----------');
-        console.log('Valor de requestId:', request['requestId']);
-        console.log('Respuesta del Servicio:', value);
+        console.log('req_id: ', request['requestId']);
+        console.log(value);
         
         response.header('x-request-id', request['requestId']);
         

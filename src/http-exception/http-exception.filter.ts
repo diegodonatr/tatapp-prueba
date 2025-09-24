@@ -24,9 +24,8 @@ export class HttpExceptionFilter implements ExceptionFilter {
     }
 
     console.log('--------HttpExceptionFilter--------')
-    console.log('RequestId: ', request['requestId'] || 'no-id');
-    console.log('Código de error: ', statusCode);
-    console.log('Mensaje: ', message);
+    console.log('req_id: ', request['requestId'] || 'no-id');
+    console.log(`${statusCode} - ${message}`);
 
     response.status(statusCode).json({
       requestId: request['requestId'] || null,
