@@ -1,12 +1,11 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { CarritoPedidosService } from './carrito-pedidos.service';
 import { CreateCarritoPedidoDto } from './dto/carrito.resumen.dto';
-import { UpdateCarritoPedidoDto } from './dto/update-carrito-pedido.dto';
 import { CarritoAgregarDTO } from './dto/agregar.carrito.dto';
 import { CarritoActualizarCantidadDTO } from './dto/actualizar.carrito.dto';
 import { PedidosService } from './pedidos.service';
 import { CheckoutService } from './checkout.service';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
+import { ApiBadRequestResponse, ApiBody, ApiInternalServerErrorResponse, ApiOkResponse, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
 import { HistorialPedidoDto } from './dto/historial-pedido.dto';
 import { PedidoResumenDTO } from './dto/pedido.resumen.dto';
 
@@ -17,21 +16,22 @@ export class CarritoPedidosController {
     private readonly pedidoService: PedidosService,
     private readonly checkoutService: CheckoutService
   ) { }
-  @ApiResponse({status:400, description: 'Bad Request'})
-  @ApiResponse({status:401, description: 'Unauthorized'})
-  @ApiResponse({status:403, description: 'Forbidden.'})
-  @ApiResponse({status:404, description: 'Not Found'})
-  @ApiResponse({status:500, description: 'Internal Server Error'})
 
-  @ApiOperation({summary: 'Carrito y Pedidos'})
   @Get()
+  @ApiOperation({summary: 'Carrito y Pedidos'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   getNombre() {
     return this.carritoPedidosService.nombreModulo();
   }
+
   ///CARRITO///
    // :Agregar publicación/servicio
   @Post('items')
   @ApiOperation({summary: 'Agregar publicación/servicio al carrito'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
+  @ApiBadRequestResponse({description: 'Datos de entrada inválidos'})
   @ApiBody({type: CarritoAgregarDTO})
   agregar(@Body() dto: CarritoAgregarDTO) {
     return this.carritoPedidosService.agregar(dto);
@@ -40,6 +40,9 @@ export class CarritoPedidosController {
   // Actualizar cantidad
   @Patch('items/:publicacionId')
   @ApiOperation({summary: 'Actualizar la cantidad de un producto/servicio en el carrito'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
+  @ApiBadRequestResponse({description: 'Datos de entrada inválidos'})
   @ApiParam({ name: 'publicacionId', type: String, description: 'id de la publicación' })
   actualizarCantidad(
     @Param('publicacionId') publicacionId: string,
@@ -51,6 +54,9 @@ export class CarritoPedidosController {
   // Eliminar ítem
   @Delete('items/:publicacionId')
   @ApiOperation({summary: 'Eliminar un producto/servicio del carrito'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
+  @ApiBadRequestResponse({description: 'El id no es válido'})
   @ApiParam({ name: 'publicacionId', type: String, description: 'id de la publicación' })
   eliminar(@Param('publicacionId') publicacionId: string) {
     return this.carritoPedidosService.eliminar(publicacionId);
@@ -59,7 +65,8 @@ export class CarritoPedidosController {
   // Vaciar carrito
   @Delete()
   @ApiOperation({summary: 'Vaciar el carrito'})
-  @ApiOkResponse({type: CreateCarritoPedidoDto})
+  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   limpiar() {
     return this.carritoPedidosService.limpiar();
   }
@@ -68,7 +75,8 @@ export class CarritoPedidosController {
   // HU5: Historial
   @Get('historial')
   @ApiOperation({summary: 'Ver el historial de pedidos realizados'})  
-  @ApiOkResponse({type: HistorialPedidoDto})
+  @ApiOkResponse({type: HistorialPedidoDto, description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   getPedidos() {
     return this.pedidoService.getPedidos();
   }
@@ -77,7 +85,9 @@ export class CarritoPedidosController {
   @Get('historial/:pedidoId')
   @ApiOperation({summary: 'Ver el detalle de un pedido pasado'})
   @ApiParam({name: 'pedidoId', type: String, description: 'id interno del pedido'})
-  @ApiOkResponse({type: HistorialPedidoDto})
+  @ApiOkResponse({type: HistorialPedidoDto, description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
+  @ApiBadRequestResponse({description: 'El id no es válido'})
   getPedidoDetalle(@Param('pedidoId') pedidoId: string): HistorialPedidoDto {
     return this.pedidoService.getPedidoDetalle(pedidoId);
   }
@@ -85,6 +95,9 @@ export class CarritoPedidosController {
   // HU5: Repetir pedido
   @Post('historial/:pedidoId/reordenar')
   @ApiOperation({summary: 'Repetir un pedido pasado'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
+  @ApiBadRequestResponse({description: 'El id no es válido'})
   reordenar(@Param('pedidoId') pedidoId: string) {
     return this.pedidoService.reordenar(pedidoId);
   }
@@ -93,7 +106,8 @@ export class CarritoPedidosController {
  //  Mostrar carrito
   @Get('resumen')
   @ApiOperation({summary: 'Mostrar el checkout del carrito'})
-  @ApiOkResponse({type: PedidoResumenDTO})
+  @ApiOkResponse({type: PedidoResumenDTO, description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   getResumenCarrito(): PedidoResumenDTO {
     return this.checkoutService.getResumenCarrito();
   }
