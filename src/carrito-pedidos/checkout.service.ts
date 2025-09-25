@@ -7,7 +7,7 @@ export class CheckoutService {
 getResumenCarrito () {
     const resumenCarrito = new PedidoResumenDTO();
 
-    resumenCarrito.pedidoId = '1';
+    resumenCarrito.pedidoId = 1;
     resumenCarrito.total = 15;
     resumenCarrito.fecha = '2025-09-02';
     resumenCarrito.estado = 'CREADO';

@@ -2,13 +2,15 @@ import { ApiProperty } from "@nestjs/swagger";
 import { IsInt, IsNotEmpty, IsString, Min } from "class-validator";
 
 export class CarritoAgregarDTO {
+
     @ApiProperty({
-        example: '1',
+        example: 1,
         description: 'Identificador de la publicación',
     })
-    @IsString({ message: 'El publicacionId debe ser un texto' })
+    @IsInt({ message: 'El publicacionId debe ser un número entero' })
+    @Min(1, { message: 'El publicacionId debe ser mayor a 0' })
     @IsNotEmpty({ message: 'El publicacionId no puede estar vacío' })
-    publicacionId: string;
+    publicacionId: number;
 
     @ApiProperty({
         example: 1,

@@ -3,12 +3,12 @@ import { IsDateString, IsInt, IsNotEmpty, IsNumber, IsString, Min } from "class-
 
 export class CreateCarritoPedidoDto {
     @ApiProperty({
-        example: 'carrito_123',
+        example: 123,
         description: 'Identificador único del carrito',
     })
-    @IsString({ message: 'El carritoId debe ser un texto' })
-    @IsNotEmpty({ message: 'El carritoId no puede estar vacío' })
-    carritoId: string;
+    @IsInt({ message: 'El carritoId debe ser un número entero' })
+    @Min(1, { message: 'El carritoId debe ser mayor que 0' })
+    carritoId: number;
 
     @ApiProperty({
         example: 3,

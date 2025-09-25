@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe } from '@nestjs/common';
 import { CarritoPedidosService } from './carrito-pedidos.service';
 import { CreateCarritoPedidoDto } from './dto/carrito.resumen.dto';
 import { CarritoAgregarDTO } from './dto/agregar.carrito.dto';
@@ -45,7 +45,7 @@ export class CarritoPedidosController {
   @ApiBadRequestResponse({description: 'Datos de entrada inválidos'})
   @ApiParam({ name: 'publicacionId', type: String, description: 'id de la publicación' })
   actualizarCantidad(
-    @Param('publicacionId') publicacionId: string,
+    @Param('publicacionId', ParseIntPipe) publicacionId: string,
     @Body() dto: CarritoActualizarCantidadDTO,
   ) {
     return this.carritoPedidosService.actualizarCantidad(publicacionId, dto);
@@ -58,7 +58,7 @@ export class CarritoPedidosController {
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id no es válido'})
   @ApiParam({ name: 'publicacionId', type: String, description: 'id de la publicación' })
-  eliminar(@Param('publicacionId') publicacionId: string) {
+  eliminar(@Param('publicacionId', ParseIntPipe) publicacionId: string) {
     return this.carritoPedidosService.eliminar(publicacionId);
   }
 
@@ -88,7 +88,7 @@ export class CarritoPedidosController {
   @ApiOkResponse({type: HistorialPedidoDto, description: 'Respuesta satisfactoria'})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id no es válido'})
-  getPedidoDetalle(@Param('pedidoId') pedidoId: string): HistorialPedidoDto {
+  getPedidoDetalle(@Param('pedidoId', ParseIntPipe) pedidoId: string): HistorialPedidoDto {
     return this.pedidoService.getPedidoDetalle(pedidoId);
   }
 
@@ -98,7 +98,7 @@ export class CarritoPedidosController {
   @ApiOkResponse({description: 'Respuesta satisfactoria'})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id no es válido'})
-  reordenar(@Param('pedidoId') pedidoId: string) {
+  reordenar(@Param('pedidoId', ParseIntPipe) pedidoId: string) {
     return this.pedidoService.reordenar(pedidoId);
   }
 

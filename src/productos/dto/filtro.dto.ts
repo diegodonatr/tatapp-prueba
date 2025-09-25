@@ -1,14 +1,14 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsNumber, Min, IsIn } from 'class-validator';
+import { IsString, IsNotEmpty, IsNumber, Min, IsIn, IsInt } from 'class-validator';
 
 export class FiltroCatalogoDto {
   @ApiProperty({
-    example: 'p-001',
-    description: 'Id único del producto o servicio',
+    example: 1,
+    description: 'Id único del producto o servicio (entero positivo)',
   })
-  @IsString({ message: 'El id debe ser un texto' })
-  @IsNotEmpty({ message: 'El id no puede estar vacío' })
-  id: string;
+  @IsInt({ message: 'El id debe ser un número entero' })
+  @Min(1, { message: 'El id debe ser mayor que 0' })
+  id: number;
 
   @ApiProperty({
     example: 'Cafetera',
@@ -37,13 +37,13 @@ export class FiltroCatalogoDto {
   @Min(0, { message: 'El precio no puede ser negativo' })
   precio: number;
 
-  @ApiProperty({
-    example: 'c-001',
-    description: 'Id de la categoría asociada',
+   @ApiProperty({
+    example: 1,
+    description: 'Id numérico de la categoría asociada',
   })
-  @IsString({ message: 'El categoriaId debe ser un texto' })
-  @IsNotEmpty({ message: 'El categoriaId no puede estar vacío' })
-  categoriaId: string;
+  @IsInt({ message: 'El categoriaId debe ser un número entero' })
+  @Min(1, { message: 'El categoriaId debe ser mayor que 0' })
+  categoriaId: number;
 
   @ApiProperty({
     example: 'Acme S.A.',

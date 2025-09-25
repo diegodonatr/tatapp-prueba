@@ -17,7 +17,7 @@ export class MapaService {
 
   private inicializarDummysCategoriasMapa() {
     const categoria1 = new MapaDTO();
-    categoria1.id = '1';
+    categoria1.id = 1;
     categoria1.nombre = 'Belleza';
     categoria1.descripcion = 'Centro de podogoia';
     categoria1.ubicaciones = [
@@ -26,7 +26,7 @@ export class MapaService {
     ];
 
     const categoria2 = new MapaDTO();
-    categoria2.id = '2';
+    categoria2.id = 2;
     categoria2.nombre = 'Servicios';
     categoria2.descripcion = 'Servicios básicos cerca de ti';
     categoria2.ubicaciones = [
@@ -44,7 +44,7 @@ export class MapaService {
   }
 
   // Seleccionar algo en el mapa para visualizarlo
-  getCategoriaIdMapa(id: string) {
+  getCategoriaIdMapa(id: number) {
     return this.listaCategorias.find(c => c.id === id);
   }
 }

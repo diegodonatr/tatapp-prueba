@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsNumber, IsArray, ValidateNested } from 'class-validator';
+import { IsString, IsNotEmpty, IsNumber, IsArray, ValidateNested, IsInt, Min } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class UbicacionDTO {
@@ -23,10 +23,14 @@ export class UbicacionDTO {
 }
 
 export class MapaDTO {
-  @ApiProperty({ example: 'm-001', description: 'Id del mapa' })
-  @IsString({ message: 'El id debe ser un texto' })
-  @IsNotEmpty({ message: 'El id no puede estar vacío' })
-  id: string;
+
+  @ApiProperty({
+    example: 1,
+    description: 'Id único del mapa (entero positivo)',
+  })
+  @IsInt({ message: 'El id debe ser un número entero' })
+  @Min(1, { message: 'El id debe ser mayor que 0' })
+  id: number;
 
   @ApiProperty({ example: 'Mapa Sucursales', description: 'Nombre del mapa' })
   @IsString({ message: 'El nombre debe ser un texto' })

@@ -3,12 +3,13 @@ import { IsString, IsNotEmpty, IsUrl, IsInt, Min } from "class-validator";
 
 export class CategoriaDto {
   @ApiProperty({
-    example: '1',
-    description: 'Id de la categoría',
+    example: 1,
+    description: 'Id de la categoría (entero positivo)',
   })
-  @IsString({ message: 'El id debe ser un texto' })
-  @IsNotEmpty({ message: 'El id no puede estar vacío' })
-  id: string;
+  @IsInt({ message: 'El id debe ser un número entero' })
+  @Min(1, { message: 'El id debe ser mayor a 0' })
+  id: number;
+
 
   @ApiProperty({
     example: 'Aseo Personal',

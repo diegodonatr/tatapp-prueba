@@ -1,14 +1,14 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsString, IsNotEmpty, IsNumber, Min, IsDateString, IsIn } from "class-validator";
+import { IsString, IsNotEmpty, IsNumber, Min, IsDateString, IsIn, IsInt } from "class-validator";
 
 export class PedidoResumenDTO {
   @ApiProperty({
-    example: '1',
+    example: 1,
     description: 'Id único del pedido',
   })
-  @IsString({ message: 'El pedidoId debe ser un texto' })
-  @IsNotEmpty({ message: 'El pedidoId no puede estar vacío' })
-  pedidoId: string;
+  @IsInt({ message: 'El pedidoId debe ser un número entero' })
+  @Min(1, { message: 'El pedidoId debe ser mayor que 0' })
+  pedidoId: number;
 
   @ApiProperty({
     example: '2025-09-30',

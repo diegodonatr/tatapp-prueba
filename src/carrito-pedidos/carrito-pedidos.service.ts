@@ -18,10 +18,10 @@ export class CarritoPedidosService {
     const productoDummy1 = new CarritoAgregarDTO();
     const productoDummy2 = new CarritoAgregarDTO();
 
-    productoDummy1.publicacionId = '1';
+    productoDummy1.publicacionId = 1;
     productoDummy1.cantidad = 1;
     
-    productoDummy2.publicacionId = '2';
+    productoDummy2.publicacionId = 2;
     productoDummy2.cantidad = 10;
 
     listaAgregar.push(productoDummy1, productoDummy2);

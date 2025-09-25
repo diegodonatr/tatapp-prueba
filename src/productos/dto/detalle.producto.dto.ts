@@ -1,14 +1,14 @@
 import { Categoria } from "../entities/categoria.entity";
 import { Proveedor } from "../entities/proveedor.entity";
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsNumber, Min, ValidateNested } from 'class-validator';
+import { IsString, IsNotEmpty, IsNumber, Min, ValidateNested, IsInt } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class DetalleProductoDto {
-  @ApiProperty({ example: 'p-001', description: 'Id único del producto' })
-  @IsString({ message: 'El id debe ser un texto' })
-  @IsNotEmpty({ message: 'El id no puede estar vacío' })
-  id: string;
+  @ApiProperty({ example: 1, description: 'Id único del producto (entero positivo)' })
+  @IsInt({ message: 'El id debe ser un número entero' })
+  @Min(1, { message: 'El id debe ser mayor que 0' })
+  id: number;
 
   @ApiProperty({ example: 'Cafetera', description: 'Título del producto' })
   @IsString({ message: 'El título debe ser un texto' })

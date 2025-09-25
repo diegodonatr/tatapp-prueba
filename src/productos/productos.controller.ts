@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Query, ParseIntPipe, ParseEnumPipe } from '@nestjs/common';
 import { CatalogoService } from './catalogo.service';
 import { PublicacionService } from './publicacion.service';
 import { ReseniaService } from './resenia.service';
@@ -45,7 +45,7 @@ export class ProductosController {
   @ApiOkResponse({description: 'Respuesta satisfactoria'})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id de la categoría no es válido'})
-  getFiltroCategoria(@Param('categoriaId') categoriaId?: string) {
+  getFiltroCategoria(@Param('categoriaId', ParseIntPipe) categoriaId?: string) {
     return this.catalogoService.getFiltroCategoria(categoriaId);
   }
 
@@ -57,7 +57,7 @@ export class ProductosController {
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El tipo ingresado no es válido'})
   @ApiQuery({ name: 'tipo', type: String, required: false, description: 'categoria para filtrar' })
-  getFiltroTipo(@Query('tipo') tipo?: 'producto' | 'servicio') {
+  getFiltroTipo(@Query('tipo', new ParseEnumPipe(['producto', 'servicio'])) tipo?: 'producto' | 'servicio') {
     return this.catalogoService.getFiltroTipo(tipo);
   }
 
@@ -82,7 +82,7 @@ export class ProductosController {
   @ApiBadRequestResponse({description: 'El id del producto no es válido'})
   @ApiNotFoundResponse({description: 'No se encontraron productos según el id ingresado'})
   @ApiParam({ name: 'id', type: String, description: 'id interno del producto o servicio' })
-  getDetalle(@Param('id') id: string): ProductoDto {
+  getDetalle(@Param('id', ParseIntPipe) id: string): ProductoDto {
     return this.publicacionService.getFiltroId(id);
   }
 
@@ -95,7 +95,7 @@ export class ProductosController {
   @ApiBadRequestResponse({description: 'id o puntaje inválidos'})
   @ApiParam({ name: 'id', type: String, description: 'id del producto para obtener su reseña' })
   @ApiQuery({ name: 'puntaje', type: Number, required: true, description: 'puntaje para filtrar reseña'})
-  getResenia(@Param('id') id: string, @Query('puntaje') puntaje: number) {
+  getResenia(@Param('id', ParseIntPipe) id: string, @Query('puntaje', ParseIntPipe) puntaje: number) {
     return this.reseniaService.getResenia(id, puntaje);
   }
 
@@ -116,7 +116,7 @@ export class ProductosController {
   @ApiBadRequestResponse({description: 'El id ingresado no es válido'})
   @ApiNotFoundResponse({description: 'No existe una categoría para ese id'})
   @ApiParam({ name: 'id', type: String, description: 'id de la categoría' })
-  getCategoriaId(@Param('id') id: string) {
+  getCategoriaId(@Param('id', ParseIntPipe) id: number) {
     return this.mapaService.getCategoriaIdMapa(id);
   }
 }
