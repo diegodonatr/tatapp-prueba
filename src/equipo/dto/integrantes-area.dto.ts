@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsArray, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import { Integrante } from '../entities/integrante.entity';
-import { areasEquipo } from '../enum/areas-equipo.enum';
+import { AreasEquipo, } from '../enum/areas-equipo.enum';
 
 export class IntegrantesPorAreaDTO {
   @ApiProperty({
@@ -13,7 +13,7 @@ export class IntegrantesPorAreaDTO {
   @IsArray({ message: 'UX_UI debe ser un arreglo' })
   @ValidateNested({ each: true })
   @Type(() => Integrante)
-  public [areasEquipo.UX_UI]: Integrante[] = [];
+  public [AreasEquipo.UX_UI]: Integrante[] = [];
 
   @ApiProperty({
     type: () => [Integrante],
@@ -23,7 +23,7 @@ export class IntegrantesPorAreaDTO {
   @IsArray({ message: 'FRONTEND debe ser un arreglo' })
   @ValidateNested({ each: true })
   @Type(() => Integrante)
-  public [areasEquipo.FRONTEND]: Integrante[] = [];
+  public [AreasEquipo.FRONTEND]: Integrante[] = [];
 
   @ApiProperty({
     type: () => [Integrante],
@@ -33,7 +33,7 @@ export class IntegrantesPorAreaDTO {
   @IsArray({ message: 'MOBILE debe ser un arreglo' })
   @ValidateNested({ each: true })
   @Type(() => Integrante)
-  public [areasEquipo.MOBILE]: Integrante[] = [];
+  public [AreasEquipo.MOBILE]: Integrante[] = [];
 
   @ApiProperty({
     type: () => [Integrante],
@@ -43,5 +43,5 @@ export class IntegrantesPorAreaDTO {
   @IsArray({ message: 'BACKEND debe ser un arreglo' })
   @ValidateNested({ each: true })
   @Type(() => Integrante)
-  public [areasEquipo.BACKEND]: Integrante[] = [];
+  public [AreasEquipo.BACKEND]: Integrante[] = [];
 }

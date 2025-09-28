@@ -1,6 +1,6 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, ParseEnumPipe } from '@nestjs/common';
 import { EquipoService } from './equipo.service';
-import { areasEquipo } from './enum/areas-equipo.enum';
+import { AreasEquipo, } from './enum/areas-equipo.enum';
 import { Integrante } from './entities/integrante.entity';
 import { InformacionEquipoDTO } from './dto/equipo.dto';
 import { EcommerceDto } from './dto/ecommerce.dto';
@@ -34,8 +34,8 @@ export class EquipoController {
   @ApiOkResponse({type: IntegrantesPorAreaYLiderDTO, isArray: true, description: 'Respuesta satisfactoria'})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El parámetro area no es válido'})
-  getIntegrantesArea(@Param('area', new ParseEnumPipe(areasEquipo)) area: areasEquipo) {
-    return this.equipoService.getIntegrantesArea(area as areasEquipo);
+  getIntegrantesArea(@Param('area', new ParseEnumPipe(AreasEquipo)) area: AreasEquipo) {
+    return this.equipoService.getIntegrantesArea(area as AreasEquipo);
   }
 
   //Conseguir todos los integrantes del equipo, indicando si es lider o no

@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsString, IsNotEmpty, IsArray, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import { Integrante } from '../entities/integrante.entity';
-import { areasEquipo } from '../enum/areas-equipo.enum';
+import { AreasEquipo } from '../enum/areas-equipo.enum';
 import { IntegrantesPorAreaDTO } from './integrantes-area.dto';
 
 export class InformacionEquipoDTO {
@@ -15,13 +15,13 @@ export class InformacionEquipoDTO {
   nombre: string;
 
   @ApiProperty({
-    example: [areasEquipo.BACKEND, areasEquipo.FRONTEND],
+    example: [AreasEquipo.BACKEND, AreasEquipo.FRONTEND],
     description: 'Áreas que componen el equipo',
-    enum: areasEquipo,
+    enum: AreasEquipo,
     isArray: true,
   })
   @IsArray({ message: 'Las áreas deben ser un arreglo de valores válidos' })
-  areas: areasEquipo[];
+  areas: AreasEquipo[];
 
   @ApiProperty({
     type: IntegrantesPorAreaDTO,

@@ -1,6 +1,6 @@
-export enum areasEquipo {
+export enum AreasEquipo {
     UX_UI = 'uxUi',
     FRONTEND = 'frontend',
-    BACKEND = 'fackend',
+    BACKEND = 'backend',
     MOBILE = 'mobile'
 }

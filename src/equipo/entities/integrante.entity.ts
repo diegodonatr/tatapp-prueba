@@ -1,10 +1,10 @@
-import { areasEquipo } from "../enum/areas-equipo.enum";
+import { AreasEquipo, } from "../enum/areas-equipo.enum";
 
 export class Integrante {
     constructor(
         public rut: string,
         public nombre: string,
-        public area: areasEquipo,
+        public area: AreasEquipo,
         public lider: boolean
     ){}
 }
