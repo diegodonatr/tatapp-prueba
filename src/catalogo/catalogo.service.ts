@@ -143,4 +143,14 @@ export class CatalogoService {
 
   this.catalogo.push(nuevoItem);
   }
+
+  // Servicios para el Home:
+
+  getAllCategorias(): CategoriaDto[] {
+    return this.categorias;
+  }
+
+  getOfertas(): CatalogoDto[] {
+    return this.catalogo.slice(0,1);
+  }
 }
