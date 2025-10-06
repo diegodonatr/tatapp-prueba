@@ -1,0 +1,62 @@
+import { Controller, Get, Post, Body, Param, ParseIntPipe, Query } from '@nestjs/common';
+import { CatalogoService } from './catalogo.service';
+import { ApiBadRequestResponse, ApiBody, ApiInternalServerErrorResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiParam, ApiQuery } from '@nestjs/swagger';
+import { CatalogoDto } from './dto/catalogo.dto';
+
+@Controller('catalogo')
+export class CatalogoController {
+  constructor(private readonly catalogoService: CatalogoService) {}
+
+  @Get('all')
+  @ApiOperation({summary: 'Obtener todos los item del catálogo'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
+  getTodoElCatalogo(): CatalogoDto[] {
+    return this.catalogoService.getTodoElCatalogo();
+  }
+
+  
+  @Get('categoria/:categoriaId')
+  @ApiOperation({summary: 'Filtrar catálogo por categoría'})
+  @ApiParam({ name: 'categoriaId', type: String, description: 'id de la categoría'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
+  @ApiBadRequestResponse({description: 'El id de la categoría no es válido'})
+  filtrarCatalogoByCategoriaId(@Param('categoriaId', ParseIntPipe) categoriaId: number): CatalogoDto[] {
+    return this.catalogoService.filtrarCatalogoByCategoriaId(categoriaId);
+  }
+
+
+  @Get('filtrar-por-texto')
+  @ApiOperation({summary: 'Filtrar el catálogo según un texto'})
+  @ApiQuery({ name: 'texto', type: String, description: 'Texto por el cual filtrar el catálogo'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
+  @ApiBadRequestResponse({description: 'Texto no válido'})
+  @ApiNotFoundResponse({description: 'No se encontraron productos según el texto ingresado'})
+  filtrarCatalogoByTexto(@Query('texto') texto: string): CatalogoDto[] {
+    return this.catalogoService.filtrarCatalogoByTexto(texto);
+  }
+
+
+  @Get('detalle-item')
+  @ApiOperation({summary: 'Obtener el deatalle de un producto o servicio'})
+  @ApiQuery({ name: 'idItem', type: Number, description: 'id del producto o servicio'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
+  @ApiBadRequestResponse({description: 'El id del producto no es válido'})
+  getDetalleItem(@Query('idItem', ParseIntPipe) idItem: number): (CatalogoDto | undefined) {
+    return this.catalogoService.getDetalleItem(idItem)
+  }
+
+
+  @Post('item')
+  @ApiOperation({summary: 'Agregar item al catálogo'})
+  @ApiBody({ type: CatalogoDto, description: 'Objeto Catálogo a ingresar al catálogo'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
+  @ApiBadRequestResponse({description: 'El id del producto no es válido'})
+  agregarProducto(@Body() nuevoItem: CatalogoDto) {
+    return this.catalogoService.agregarItemAlCatalogo(nuevoItem);
+  }
+}

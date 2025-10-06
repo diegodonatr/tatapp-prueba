@@ -2,13 +2,13 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { EquipoModule } from './equipo/equipo.module';
-import { ProductosModule } from './productos/productos.module';
-import { CarritoPedidosModule } from './carrito-pedidos/carrito-pedidos.module';
-import { HomeModule } from './home/home.module';
 import { RequestInterceptorInterceptor } from './request-interceptor/request-interceptor.interceptor';
 import { ConfigService } from '@nestjs/config';
 import { ValidationPipe } from '@nestjs/common';
 import { HttpExceptionFilter } from './http-exception/http-exception.filter';
+import { CatalogoModule } from './catalogo/catalogo.module';
+import { UsuarioModule } from './usuario/usuario.module';
+import { CarritoModule } from './carrito/carrito.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -63,9 +63,9 @@ async function bootstrap() {
   SwaggerModule.setup('api/equipo', app, equipoDocument);
 
 
-  // MÓDULO PRODUCTOS
-  const productosConfig = new DocumentBuilder()
-    .setTitle(`${nombreProyecto} - PRODUCTOS (${environment})`)
+  // MÓDULO CATÁLOGO
+  const catalogoConfig = new DocumentBuilder()
+    .setTitle(`${nombreProyecto} - CATÁLOGO (${environment})`)
     .setDescription(descripcionProyecto)
     .setContact(conctactoProyectoName, contactoProyectoUrl, contactoProyectoEmail)
     .setVersion(versionProyecto)
@@ -73,10 +73,10 @@ async function bootstrap() {
     .addTag('api-tatapp')
     .build();
 
-  const productosDocument = SwaggerModule.createDocument(app, productosConfig, {
-    include: [ProductosModule],
+  const catalogoDocument = SwaggerModule.createDocument(app, catalogoConfig, {
+    include: [CatalogoModule],
   });
-  SwaggerModule.setup('api/productos', app, productosDocument);
+  SwaggerModule.setup('api/catalogo', app, catalogoDocument);
 
 
   // MÓDULO CARRITO
@@ -90,14 +90,14 @@ async function bootstrap() {
     .build();
 
   const carritoDocument = SwaggerModule.createDocument(app, carritoConfig, {
-    include: [CarritoPedidosModule],
+    include: [CarritoModule],
   });
   SwaggerModule.setup('api/carrito', app, carritoDocument);
 
 
-  // MÓDULO HOME
-  const homeConfig = new DocumentBuilder()
-    .setTitle(`${nombreProyecto} - HOME (${environment})`)
+  // MÓDULO USUARIOS
+  const usuarioConfig = new DocumentBuilder()
+    .setTitle(`${nombreProyecto} - USUARIOS (${environment})`)
     .setDescription(descripcionProyecto)
     .setContact(conctactoProyectoName, contactoProyectoUrl, contactoProyectoEmail)
     .setVersion(versionProyecto)
@@ -105,10 +105,11 @@ async function bootstrap() {
     .addTag('api-tatapp')
     .build();
 
-  const homeDocument = SwaggerModule.createDocument(app, homeConfig, {
-    include: [HomeModule],
+  const usuarioDocument = SwaggerModule.createDocument(app, usuarioConfig, {
+    include: [UsuarioModule],
   });
-  SwaggerModule.setup('api/home', app, homeDocument);
+  SwaggerModule.setup('api/usuario', app, usuarioDocument);
+
 
   const port: number = configService.get<number>('PORT') || 3000;
   await app.listen(port);
