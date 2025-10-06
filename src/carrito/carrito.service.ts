@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { CatalogoService } from 'src/catalogo/catalogo.service';
 import { CatalogoDto } from 'src/catalogo/dto/catalogo.dto';
-import { Catalogo } from 'src/catalogo/entities/catalogo.entity';
 
 @Injectable()
 export class CarritoService {

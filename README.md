@@ -51,93 +51,48 @@ $ npm install
 2. Completar valores de estas variables de entorno en archivo .env:
 - PORT: Indicar puerto, por ejemplo **4000**.
 - HOST: Para ejecutar de forma local, indicar **localhost**
-- NODE_ENV: De momento, el proyecto se encuentra en desarrollo, por lo que sólo se encuentra disponible el entorno **development**.
+- NODE_ENV: **development** o **production**.
 
 ## Ejecución
 
-Para ejeecutar el proyecto en modo desarrollo o producción (aún no disponible), se debe ejecutar los siguientes comandos:
+Para ejeecutar el proyecto en modo desarrollo o producción, se debe ejecutar los siguientes comandos:
 
 
 ```bash
 # ENTORNO DESARROLLO
 $ npm run start
 
-# ENTORNO DESARROLLO - MODO DE OBSERVACIÓN
+# ENTORNO DESARROLLO - WATCH MODE
 $ npm run start:dev
 
-# ENTORNO DE PRODUCCIÓN (NO DISPONIBLE)
+# ENTORNO DE PRODUCCIÓN
 $ npm run start:prod
 ```
 
 ## Estructura del Proyecto
 
 ```bash
-C:.
-│   .env
-│   .env.example
-│   .gitignore
-│   .prettierrc
-│   eslint.config.mjs
-│   nest-cli.json
-│   package-lock.json
-│   package.json
-│   README.md
-│   tsconfig.build.json
-│   tsconfig.json
+grupo-1-backend
+├── src
+│   ├── carrito
+│   │   ├── dto
+│   │   └── entities
+│   ├── catalogo
+│   │   ├── dto
+│   │   └── entities
+│   ├── equipo
+│   │   ├── dto
+│   │   ├── entities
+│   │   └── enum
+│   ├── http-exception
+│   ├── request-interceptor
+│   ├── tata-middleware
+│   └── usuario
+│       ├── dto
+│       ├── entities
+│       └── enum
 │
-└───src
-    │   main.ts
-    │   app.module.ts
-    │   app.controller.ts
-    │   app.service.ts
-    │
-    ├───carrito-pedidos
-    │   │   carrito-pedidos.controller.ts
-    │   │   carrito-pedidos.module.ts
-    │   │   carrito-pedidos.service.ts
-    │   │   checkout.service.ts
-    │   │   pedidos.service.ts
-    │   │
-    │   ├───dto
-    │   └───entities
-    │
-    ├───equipo
-    │   │   equipo.controller.ts
-    │   │   equipo.module.ts
-    │   │   equipo.service.ts
-    │   │
-    │   ├───dto
-    │   ├───entities
-    │   └───enum
-    │
-    ├───home
-    │   │   home.controller.ts
-    │   │   home.module.ts
-    │   │   home.service.ts
-    │   │
-    │   ├───dto
-    │   └───entities
-    │
-    ├───productos
-    │   │   productos.controller.ts
-    │   │   productos.module.ts
-    │   │   productos.services.ts
-    │   │   catalogo.service.ts
-    │   │   categoria.service.ts
-    │   │   mapa.service.ts
-    │   │   publicacion.service.ts
-    │   │   resenia.service.ts
-    │   │
-    │   ├───dto
-    │   └───entities
-    │
-    ├───common
-    │   ├───interceptors
-    │   │       request-interceptor.interceptor.ts
-    │   └───middleware
-    │           tata.middleware.ts
-    │
-    └───shared
+└── test
 ```
 ## Documentación de la API (Swagger)
 
@@ -145,10 +100,10 @@ Puedes acceder a la documentación de la API en Swagger una vez que inicies el s
 
 Los links de Swagger son:
 
-- Módulo Home: http://localhost:4000/api/home
 - Módulo Equipo: http://localhost:4000/api/equipo
-- Módulo Productos: http://localhost:4000/api/productos
+- Módulo Catálogo: http://localhost:4000/api/catalogo
 - Módulo Carrito: http://localhost:4000/api/carrito
+- Módulo Usuarios: http://localhost:4000/api/usuario
 
 Obs: Se asume PORT=4000 para este ejemplo.
 
