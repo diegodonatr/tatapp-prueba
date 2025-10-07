@@ -18,19 +18,19 @@ export class CarritoService {
     return this.carrito;
   }
 
-  sumarOQuitarProductoServicioCarrito(): string {
+  sumarOQuitarProductoServicioCarrito(categoriaId): string {
     return 'Suma 1 o quita 1 de un elemento del carrito';
   }
 
-  eliminarItemDelCarrito(idItem: number): string {
-    return `Se eliminará el producto con id ${idItem}`;
+  eliminarItemDelCarrito(itemId: number): string {
+    return `Se eliminará el producto con id ${itemId}`;
   }
 
   limpiarTodoElCarrito(): string {
     return 'Se limpiará todo el carrito'
   }
 
-  getHistorialDePedidos(): string {
+  getHistorialDePedidos(iteusuarioIdmId): string {
     return 'Se retorna un historial de pedidos'
   }
 

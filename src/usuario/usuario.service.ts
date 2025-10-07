@@ -33,7 +33,8 @@ export class UsuarioService {
         this.usuarios.push(dummyUsuarioDto1, dummyUsuarioDto2, dummyUsuarioDto3);
     }
 
-    crearNuevoUsuario(nuevoUsuario: UsuarioDto): void {
-        this.usuarios.push(nuevoUsuario); // "Lógica dummy"
+    crearNuevoUsuario(nuevoUsuario: UsuarioDto): UsuarioDto {
+        this.usuarios.push(nuevoUsuario);
+        return nuevoUsuario;
     }
 }
