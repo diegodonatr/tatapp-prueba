@@ -31,18 +31,18 @@ export class CarritoController {
   // Sumar o quitar 1 unidad de un item
   @Post('sumar-o-quitar/:itemId')
   @ApiOperation({summary: 'Agregar o quitar una unidad de un item del carrito'})
-  @ApiParam({ name: 'itemId', type: String, description: 'id del item a modificar'})
+  @ApiParam({ name: 'itemId', type: Number, description: 'id del item a modificar'})
   @ApiOkResponse({description: 'Respuesta satisfactoria'})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id del item no es válido'})
-  sumarOQuitarProductoServicioCarrito(@Param('itemId', ParseIntPipe) categoriaId: number): string {
-    return this.carritoService.sumarOQuitarProductoServicioCarrito(categoriaId);
+  sumarOQuitarProductoServicioCarrito(@Param('itemId', ParseIntPipe) itemId: number): string {
+    return this.carritoService.sumarOQuitarProductoServicioCarrito(itemId);
   }
 
   // Eliminar un item del carrito por id
   @Delete('eliminar/:itemId')
   @ApiOperation({summary: 'Agregar o quitar un item del carrito'})
-  @ApiParam({ name: 'itemId', type: String, description: 'id del item a eliminar'})
+  @ApiParam({ name: 'itemId', type: Number, description: 'id del item a eliminar'})
   @ApiOkResponse({description: 'Respuesta satisfactoria'})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id del item no es válido'})
@@ -62,11 +62,11 @@ export class CarritoController {
   // Obtener historial de pedidos
   @Get('historial/:usuarioId')
   @ApiOperation({summary: 'Obtener historial de pedidos de un usuario'})
-  @ApiParam({ name: 'usuarioId', type: String, description: 'id del usuario para obtener pedidos'})
+  @ApiParam({ name: 'usuarioId', type: Number, description: 'id del usuario para obtener pedidos'})
   @ApiOkResponse({description: 'Respuesta satisfactoria'})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id del usuario no es válido'})
-  getHistorialDePedidos(@Param('usuarioId', ParseIntPipe) iteusuarioIdmId: number) {
-    return this.carritoService.getHistorialDePedidos(iteusuarioIdmId);
+  getHistorialDePedidos(@Param('usuarioId', ParseIntPipe) usuarioId: number) {
+    return this.carritoService.getHistorialDePedidos(usuarioId);
   }
 }

@@ -18,7 +18,7 @@ export class CarritoService {
     return this.carrito;
   }
 
-  sumarOQuitarProductoServicioCarrito(categoriaId): string {
+  sumarOQuitarProductoServicioCarrito(itemId): string {
     return 'Suma 1 o quita 1 de un elemento del carrito';
   }
 
@@ -30,7 +30,7 @@ export class CarritoService {
     return 'Se limpiará todo el carrito'
   }
 
-  getHistorialDePedidos(iteusuarioIdmId): string {
+  getHistorialDePedidos(usuarioId): string {
     return 'Se retorna un historial de pedidos'
   }
 
