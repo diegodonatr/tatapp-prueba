@@ -1,32 +1,35 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsBoolean, IsInt, IsNumber, IsPositive, IsString, Length, Max, Min } from 'class-validator';
+import { Type } from 'class-transformer';
+import { IsBoolean, IsIn, IsInt, IsNumber, IsPositive, IsString, Length, Max, Min } from 'class-validator';
 
 export type ItemTipo = 'producto' | 'servicio';
 
 export class CatalogoDto {
 
-  @ApiProperty({ example: 'Indicar si es producto o servicio'})
+  @ApiProperty({ example: 'producto', description: 'Indicar si es producto o servicio', enum: ['producto', 'servicio']})
   @IsString({ message: 'El tipo debe ser un texto'})
-  @Length(8, 8, { message: 'Debe tener solo 8 caractéres' })
+  @IsIn(['producto', 'servicio'], { message: 'El tipo debe ser "producto" o "servicio"' })
   tipo: 'producto' | 'servicio';
 
-  @ApiProperty({ example: 'Nombre del item', maxLength: 255})
+  @ApiProperty({ example: 'Shampoo', description: 'Nombre del item', maxLength: 255})
   @IsString({ message: 'El nombre debe ser texto'})
-  @Length(5, 255, { message: 'La descripción debe tener entre 5 y 255 caracteres' })
+  @Length(5, 255, { message: 'El nombre debe tener entre 5 y 255 caracteres' })
   nombre: string;
 
-  @ApiProperty({ example: 'Descripción del producto', minLength: 5, maxLength: 255})
+  @ApiProperty({ example: 'Shampoo de 1 L anticaspa', description: 'Descripción del producto', minLength: 5, maxLength: 255})
   @IsString({ message: 'La descripción debe ser texto'})
   @Length(5, 255, { message: 'La descripción debe tener entre 5 y 255 caracteres' })
   descripcion: string;
 
   @ApiProperty({ example: 1000, minimum: 1})
+  @Type(() => Number)
   @IsNumber({}, { message: 'El precio debe ser un número' })
   @IsPositive({ message: 'El precio debe ser mayor que 0' })
   precio: number;
 
-  @ApiProperty({ example: false})
-  @IsBoolean()
+  @ApiProperty({ example: false, description: 'Indica si el producto está en oferta', type: Boolean})
+  @Type(() => Boolean)
+  @IsBoolean({ message: 'El valor de enOferta debe ser verdadero o falso' })
   enOferta: boolean;
 
   @ApiProperty({ example: 10, minimum: 0, maximum: 100 })
@@ -35,27 +38,28 @@ export class CatalogoDto {
   @Max(100, { message: 'El descuento no puede superar el 100%' })
   descuento: number;
 
-  @ApiProperty({ example: 1, minimum: 1 })
+  @ApiProperty({ example: 1, description: 'id de la categoría', minimum: 1 })
+  @Type(() => Number)
   @IsInt({ message: 'El ID de la categoría debe ser un número entero' })
   @IsPositive({ message: 'El ID de la categoría debe ser mayor que 0' })
   idCategoria: number;
 
-  @ApiProperty({ example: '544555', minLength: 3, maxLength: 6 })
+  @ApiProperty({ example: '544555', description: 'Ubicación del producto/servicio coordenada X UTM', minLength: 3, maxLength: 6 })
   @IsString({ message: 'La ubicación X debe ser una cadena de texto' })
   @Length(3, 6, { message: 'La ubicación X debe tener entre 3 y 6 caracteres' })
   ubicacionX: string;
 
-  @ApiProperty({ example: '780666', minLength: 3, maxLength: 6})
+  @ApiProperty({ example: '780666', description: 'Ubicación del producto/servicio coordenada Y UTM', minLength: 3, maxLength: 6})
   @IsString({ message: 'La ubicación Y debe ser una cadena de texto' })
   @Length(3, 6, { message: 'La ubicación Y debe tener entre 3 y 6 caracteres' })
   ubicacionY: string;
 
-  @ApiProperty({ example: 'Excelente producto', minLength: 5, maxLength: 255 })
+  @ApiProperty({ example: 'Excelente producto', description: 'Texto de la reseña', minLength: 5, maxLength: 255 })
   @IsString({ message: 'La reseña debe ser texto' })
   @Length(5, 255, { message: 'La reseña debe tener entre 5 y 255 caracteres' })
   reseniaTexto: string;
 
-  @ApiProperty({ example: 5, minimum: 1, maximum: 10 })
+  @ApiProperty({ example: 5, description: 'Puntaje de la reseña', minimum: 1, maximum: 10 })
   @IsInt({ message: 'El puntaje debe ser un número entero' })
   @Min(1, { message: 'El puntaje mínimo es 1' })
   @Max(10, { message: 'El puntaje máximo es 10' })
