@@ -21,7 +21,7 @@ export class CatalogoDto {
   @Length(5, 255, { message: 'La descripción debe tener entre 5 y 255 caracteres' })
   descripcion: string;
 
-  @ApiProperty({ example: 1000, minimum: 1})
+  @ApiProperty({ example: 1000, description: 'Precio del producto/servicio', minimum: 1})
   @Type(() => Number)
   @IsNumber({}, { message: 'El precio debe ser un número' })
   @IsPositive({ message: 'El precio debe ser mayor que 0' })
@@ -32,7 +32,7 @@ export class CatalogoDto {
   @IsBoolean({ message: 'El valor de enOferta debe ser verdadero o falso' })
   enOferta: boolean;
 
-  @ApiProperty({ example: 10, minimum: 0, maximum: 100 })
+  @ApiProperty({ example: 10, description: 'Indica cantidad de descuento del producto/servicio', minimum: 0, maximum: 100 })
   @IsInt({ message: 'El descuento debe ser un número entero' })
   @Min(0, { message: 'El descuento no puede ser menor que 0' })
   @Max(100, { message: 'El descuento no puede superar el 100%' })

@@ -7,18 +7,19 @@ export class CarritoService {
   private carrito: CatalogoDto[] = [];
 
   constructor(private readonly catalogoService: CatalogoService){
-    const itemsCatalogo = this.catalogoService.cargarCatalogoDummy();
+    this.carrito = this.catalogoService.cargarCatalogoDummy();
   };
 
-  agregarItemAlCarrito(item: CatalogoDto): void {
-    this.carrito.push(item)
+  agregarItemAlCarrito(item: CatalogoDto): CatalogoDto {
+    this.carrito.push(item);
+    return item;
   }
 
   mostrarResumenDelCarrito(): CatalogoDto[]{
     return this.carrito;
   }
 
-  sumarOQuitarProductoServicioCarrito(itemId): string {
+  sumarOQuitarProductoServicioCarrito(itemId: number): string {
     return 'Suma 1 o quita 1 de un elemento del carrito';
   }
 
@@ -30,7 +31,7 @@ export class CarritoService {
     return 'Se limpiará todo el carrito'
   }
 
-  getHistorialDePedidos(usuarioId): string {
+  getHistorialDePedidos(usuarioId: number): string {
     return 'Se retorna un historial de pedidos'
   }
 

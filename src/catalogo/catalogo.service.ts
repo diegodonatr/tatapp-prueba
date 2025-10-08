@@ -19,6 +19,10 @@ export class CatalogoService {
   }
 
   cargarCatalogoDummy() {
+    this.catalogo = [];
+    this.categorias = [];
+    this.resenias = [];
+    this.usuarios = [];
     const dummyCategoriaDto1 = new CategoriaDto();
     dummyCategoriaDto1.nombre = 'Alimentos';
     dummyCategoriaDto1.activa = true;
@@ -96,6 +100,7 @@ export class CatalogoService {
     dummyItemCatalogoDto2.reseniaPuntaje = dummyReseniaDto2.calificacion;
 
     this.catalogo.push(dummyItemCatalogoDto1, dummyItemCatalogoDto2);
+    return this.catalogo;
   }
 
   getTodoElCatalogo(): CatalogoDto[] {
@@ -114,7 +119,7 @@ export class CatalogoService {
     return this.catalogo[0];
   }
 
-  agregarItemAlCatalogo(itemNuevo: CatalogoDto): void {
+  agregarItemAlCatalogo(itemNuevo: CatalogoDto): CatalogoDto {
   const categoria = new CategoriaDto();
     categoria.nombre = 'Categoria dummy';
     categoria.activa = true;
@@ -142,6 +147,7 @@ export class CatalogoService {
     nuevoItem.reseniaPuntaje = 8;
 
   this.catalogo.push(nuevoItem);
+  return nuevoItem;
   }
 
   // Servicios para el Home:

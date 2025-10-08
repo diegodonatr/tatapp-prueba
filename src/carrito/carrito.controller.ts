@@ -11,7 +11,7 @@ export class CarritoController {
   // Mostrar resumen del carrito
   @Get('resumen')
   @ApiOperation({summary: 'Mostrar el resumen del carrito'})
-  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria', type: CatalogoDto})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   mostrarResumenDelCarrito(): CatalogoDto[] {
     return this.carritoService.mostrarResumenDelCarrito();
@@ -21,11 +21,11 @@ export class CarritoController {
   @Post('agregar')
   @ApiOperation({summary: 'Agregar item al carrito'})
   @ApiBody({ type: CatalogoDto, description: 'Objeto CatalogoDto a ingresar al carrito'})
-  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria', type: CatalogoDto})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'Los datos ingresados no son válidos'})
-  agregarItemAlCarrito(@Body() item: CatalogoDto): void {
-    this.carritoService.agregarItemAlCarrito(item);
+  agregarItemAlCarrito(@Body() item: CatalogoDto): CatalogoDto {
+    return this.carritoService.agregarItemAlCarrito(item);
   }
 
   // Sumar o quitar 1 unidad de un item
@@ -41,7 +41,7 @@ export class CarritoController {
 
   // Eliminar un item del carrito por id
   @Delete('eliminar/:itemId')
-  @ApiOperation({summary: 'Agregar o quitar un item del carrito'})
+  @ApiOperation({summary: 'Eliminar un item del carrito'})
   @ApiParam({ name: 'itemId', type: Number, description: 'id del item a eliminar'})
   @ApiOkResponse({description: 'Respuesta satisfactoria'})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})

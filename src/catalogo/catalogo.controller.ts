@@ -8,7 +8,7 @@ import { CategoriaDto } from './dto/categoria.dto';
 export class CatalogoController {
   constructor(private readonly catalogoService: CatalogoService) {}
 
-  @Get('all')
+  @Get()
   @ApiOperation({summary: 'Obtener todos los item del catálogo'})
   @ApiOkResponse({description: 'Respuesta satisfactoria'})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
@@ -40,8 +40,8 @@ export class CatalogoController {
   }
 
 
-  @Get('detalle-item')
-  @ApiOperation({summary: 'Obtener el deatalle de un producto o servicio'})
+  @Get(':idItem')
+  @ApiOperation({summary: 'Obtener el detalle de un producto o servicio'})
   @ApiQuery({ name: 'idItem', type: Number, description: 'id del producto o servicio'})
   @ApiOkResponse({description: 'Respuesta satisfactoria'})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
@@ -57,7 +57,7 @@ export class CatalogoController {
   @ApiOkResponse({description: 'Respuesta satisfactoria'})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id del producto no es válido'})
-  agregarProducto(@Body() nuevoItem: CatalogoDto) {
+  agregarProducto(@Body() nuevoItem: CatalogoDto): CatalogoDto {
     return this.catalogoService.agregarItemAlCatalogo(nuevoItem);
   }
 
