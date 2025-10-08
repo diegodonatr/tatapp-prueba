@@ -12,7 +12,7 @@ import { CarritoModule } from './carrito/carrito.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: ['.env']
+      envFilePath: ['.env.example']
     }),
     EquipoModule, CatalogoModule, UsuarioModule, CarritoModule],
   controllers: [AppController],

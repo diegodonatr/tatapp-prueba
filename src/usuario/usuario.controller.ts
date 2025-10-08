@@ -10,10 +10,10 @@ export class UsuarioController {
   @Post('crear')
   @ApiOperation({summary: 'Crear un nuevo usuario'})
   @ApiBody({ type: UsuarioDto, description: 'Objeto UsuarioDto para crear Usuario nuevo'})
-  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria', type: UsuarioDto})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'Los datos ingresados no son válidos'})
-  agregarProducto(@Body() nuevoUsuario: UsuarioDto) {
+  agregarProducto(@Body() nuevoUsuario: UsuarioDto): UsuarioDto {
     return this.usuarioService.crearNuevoUsuario(nuevoUsuario);
   }
 }

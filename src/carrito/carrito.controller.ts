@@ -11,9 +11,9 @@ export class CarritoController {
   // Mostrar resumen del carrito
   @Get('resumen')
   @ApiOperation({summary: 'Mostrar el resumen del carrito'})
-  @ApiOkResponse({description: 'Respuesta satisfactoria', type: CatalogoDto})
+  @ApiOkResponse({description: 'Respuesta satisfactoria', type: CarritoDto})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
-  mostrarResumenDelCarrito(): CatalogoDto[] {
+  mostrarResumenDelCarrito(): CarritoDto {
     return this.carritoService.mostrarResumenDelCarrito();
   }
 
@@ -21,10 +21,10 @@ export class CarritoController {
   @Post('agregar')
   @ApiOperation({summary: 'Agregar item al carrito'})
   @ApiBody({ type: CatalogoDto, description: 'Objeto CatalogoDto a ingresar al carrito'})
-  @ApiOkResponse({description: 'Respuesta satisfactoria', type: CatalogoDto})
+  @ApiOkResponse({description: 'Respuesta satisfactoria', type: CarritoDto})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'Los datos ingresados no son válidos'})
-  agregarItemAlCarrito(@Body() item: CatalogoDto): CatalogoDto {
+  agregarItemAlCarrito(@Body() item: CatalogoDto): CarritoDto {
     return this.carritoService.agregarItemAlCarrito(item);
   }
 
