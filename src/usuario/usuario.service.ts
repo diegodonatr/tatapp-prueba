@@ -11,6 +11,14 @@ export class UsuarioService {
         this.cargarUsuariosDummy();
     }
 
+    getAllUsuarios(): UsuarioDto[] {
+        return this.usuarios;
+    }
+
+    getUsuarioById(usuarioId: number): UsuarioDto {
+        return this.usuarios[0];
+    }
+
     cargarUsuariosDummy() {
         const dummyUsuarioDto1 = new UsuarioDto();
         dummyUsuarioDto1.nombre = 'Diego';
