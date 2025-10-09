@@ -55,7 +55,7 @@ $ npm install
 
 ## Ejecución
 
-Para ejeecutar el proyecto en modo desarrollo o producción, se debe ejecutar los siguientes comandos:
+Para ejecutar el proyecto en modo desarrollo o producción, se debe ejecutar los siguientes comandos:
 
 
 ```bash
@@ -68,6 +68,12 @@ $ npm run start:dev
 # ENTORNO DE PRODUCCIÓN
 $ npm run start:prod
 ```
+## Ambiente de servidor
+
+Para ejecutar el proyecto en un ambiente de servidor AWS tipo EC2, se deben seguir las instrucciones disponibles en el siguiente archivo:
+
+https://docs.google.com/document/d/1t8E7ecsaZYAu9VsBXEGj3-WHabGeICoJfajvIw8QTOc/edit?usp=drive_link
+
 
 ## Estructura del Proyecto
 
@@ -76,21 +82,40 @@ grupo-1-backend
 ├── src
 │   ├── carrito
 │   │   ├── dto
-│   │   └── entities
+│   │   ├── entities
+│   │   ├── carrito.controller.ts
+│   │   ├── carrito.service.ts
+│   │   └── carrito.module.ts
+│
 │   ├── catalogo
 │   │   ├── dto
-│   │   └── entities
+│   │   ├── entities
+│   │   ├── catalogo.controller.ts
+│   │   ├── catalogo.service.ts
+│   │   └── catalogo.module.ts
+│
 │   ├── equipo
 │   │   ├── dto
 │   │   ├── entities
-│   │   └── enum
+│   │   ├── enum
+│   │   ├── equipo.controller.ts
+│   │   ├── equipo.service.ts
+│   │   └── equipo.module.ts
+│
+│   ├── usuario
+│   │   ├── dto
+│   │   ├── entities
+│   │   ├── enum
+│   │   ├── usuario.controller.ts
+│   │   ├── usuario.service.ts
+│   │   └── usuario.module.ts
+│
 │   ├── http-exception
 │   ├── request-interceptor
 │   ├── tata-middleware
-│   └── usuario
-│       ├── dto
-│       ├── entities
-│       └── enum
+│
+│   ├── app.module.ts
+│   └── main.ts
 │
 └── test
 ```
