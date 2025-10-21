@@ -1,8 +1,9 @@
-import { Controller, Get, Post, Body, Param, ParseIntPipe, Query } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, ParseIntPipe, Query, Put } from '@nestjs/common';
 import { CatalogoService } from './catalogo.service';
 import { ApiBadRequestResponse, ApiBody, ApiInternalServerErrorResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiParam, ApiQuery } from '@nestjs/swagger';
 import { CatalogoDto } from './dto/catalogo.dto';
 import { CategoriaDto } from './dto/categoria.dto';
+import { UpdateItemCatalogoDto } from './dto/update.catalogo.dto';
 
 @Controller('catalogo')
 export class CatalogoController {
@@ -78,4 +79,13 @@ export class CatalogoController {
   getOfertas(): CatalogoDto[] {
     return this.catalogoService.getOfertas();
   }
+
+
+  @Put(':itemId')
+  @ApiOkResponse({description: 'Respuesta satisfactoria', isArray: false, type: CatalogoDto})
+  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
+  @ApiBadRequestResponse({description: 'El id del producto/servicio no es válido'})
+  updateProduct(@Param('itemId', ParseIntPipe) itemId: number, @Body() UpdateItemCatalogoDto: UpdateItemCatalogoDto) {
+  return this.catalogoService.editarItemCatalogo(itemId, UpdateItemCatalogoDto)
+}
 }

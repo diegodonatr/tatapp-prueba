@@ -5,6 +5,7 @@ import { CatalogoDto } from './dto/catalogo.dto';
 import { CategoriaDto } from './dto/categoria.dto';
 import { ReseniaDto } from './dto/resenia.dto';
 import { UsuarioDto } from 'src/usuario/dto/usuario.dto';
+import { UpdateItemCatalogoDto } from './dto/update.catalogo.dto';
 
 
 @Injectable()
@@ -158,5 +159,9 @@ export class CatalogoService {
 
   getOfertas(): CatalogoDto[] {
     return this.catalogo.slice(0,1);
+  }
+
+  editarItemCatalogo(itemId: number, updateItemCatalogoDto: UpdateItemCatalogoDto): CatalogoDto {
+    return this.catalogo[0];
   }
 }
