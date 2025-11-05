@@ -74,6 +74,16 @@ Para ejecutar el proyecto en un ambiente de servidor AWS tipo EC2, se deben segu
 
 https://docs.google.com/document/d/1t8E7ecsaZYAu9VsBXEGj3-WHabGeICoJfajvIw8QTOc/edit?usp=drive_link
 
+La API del proyecto Tatapp podrá ser consumida desde la ip pública http://3.139.90.244/ en el puerto 3000. Es decir, para entrar a la API se debe acceder a la siguiente url:
+
+http://3.139.90.244:3000/api/{nombreModulo}
+
+Donde nombreModulo corresponde al módulo al cual se desea ingresar.
+
+Esta API se encuentra ejecutando en una máquina virtual AWS tipo EC2, desplegada en un contenedor de Docker, tal que su imagen se encuentra disponible en DockerHub en el siguiente enlace:
+
+https://hub.docker.com/repository/docker/diegodonatr/tatapp-api/general
+
 
 ## Estructura del Proyecto
 
@@ -121,9 +131,9 @@ grupo-1-backend
 ```
 ## Documentación de la API (Swagger)
 
-Puedes acceder a la documentación de la API en Swagger una vez que inicies el servidor.
+Puedes acceder a la documentación de la API en Swagger una vez que inicies el servidor de forma local o también puedes acceder mediante la IP pública
 
-Los links de Swagger son:
+Los links de Swagger en ambiente local son:
 
 - Módulo Equipo: http://localhost:4000/api/equipo
 - Módulo Catálogo: http://localhost:4000/api/catalogo
@@ -131,6 +141,14 @@ Los links de Swagger son:
 - Módulo Usuarios: http://localhost:4000/api/usuario
 
 Obs: Se asume PORT=4000 para este ejemplo.
+
+Para acceder mediante la IP Pública (AWS - Docker), se puede consultar los siguientes links:
+
+- Módulo Equipo: http://3.139.90.244:3000/api/equipo
+- Módulo Catálogo: http://3.139.90.244:3000/api/catalogo
+- Módulo Carrito: http://3.139.90.244:3000/api/carrito
+- Módulo Usuarios: http://3.139.90.244:3000/api/usuario
+
 
 
 ## Flujo de trabajo para desarrollo
