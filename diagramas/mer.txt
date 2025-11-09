@@ -1,0 +1,35 @@
+Table USUARIO{
+  id VARCHAR(10) [primary key]
+  nombre VARCHAR(20)
+  rut Varchar(12)
+  telefono int
+  correo VARCHAR(15)
+  tipo VARCHAR(10)
+
+}
+
+Table CARRITO{
+  id_usuario VARCHAR(10) [not null, ref: > USUARIO.id]
+
+}
+
+Table CARRITO_PRODUCTO{
+  id_usuario VARCHAR(10) [not null, ref: > CARRITO.id_usuario]
+  id_producto VARCHAR(10) [not null, ref: > PRODUCTO.id]
+  cantidad int [not null, default: 1]
+}
+
+Table PRODUCTO{
+  id VARCHAR(10) [primary key]
+  tipo VARCHAR(10)
+  nombre VARCHAR(20)
+  descripcion VARCHAR(50)
+  precio int
+  en_oferta BOOLEAN
+  descuento int
+  id_categoria VARCHAR(10)
+  ubicacionX VARCHAR(10)
+  ubicacionY VARCHAR(10)
+  resenia_texto VARCHAR(255)
+  resenia_puntaje int
+}

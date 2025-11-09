@@ -1,9 +1,9 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { IsArray } from "class-validator";
-import { CatalogoDto } from "src/catalogo/dto/catalogo.dto";
+import { ProductoDto } from "src/producto/dto/producto.dto";
 
 export class CarritoDto {
-    @ApiProperty({description: 'Elementos Catálogo del carrito'})
+    @ApiProperty({description: 'Elementos Producto del carrito'})
     @IsArray()
-    itemsCarrito: CatalogoDto[];
+    itemsCarrito: ProductoDto[];
 }

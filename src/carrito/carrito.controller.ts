@@ -1,14 +1,16 @@
 import { Controller, Get, Post, Delete, Param, Body, ParseIntPipe } from '@nestjs/common';
 import { CarritoService } from './carrito.service';
-import { CatalogoDto } from 'src/catalogo/dto/catalogo.dto';
-import { ApiOperation, ApiBody, ApiOkResponse, ApiInternalServerErrorResponse, ApiBadRequestResponse, ApiParam } from '@nestjs/swagger';
+import { ProductoDto } from 'src/producto/dto/producto.dto';
+import { ApiOperation, ApiBody, ApiOkResponse, ApiInternalServerErrorResponse, ApiBadRequestResponse, ApiParam, ApiCreatedResponse } from '@nestjs/swagger';
 import { CarritoDto } from './dto/carrito.dto';
+import { CheckoutDto } from './dto/checkout.dto';
+import { PedidoDto } from './dto/pedido.dto';
 
 @Controller('carrito')
 export class CarritoController {
   constructor(private readonly carritoService: CarritoService) {}
 
-  // Mostrar resumen del carrito
+  
   @Get('resumen')
   @ApiOperation({summary: 'Mostrar el resumen del carrito'})
   @ApiOkResponse({description: 'Respuesta satisfactoria', type: CarritoDto})
@@ -17,18 +19,18 @@ export class CarritoController {
     return this.carritoService.mostrarResumenDelCarrito();
   }
 
-  // Agregar un item al carrito (dummy)
+  
   @Post('agregar')
   @ApiOperation({summary: 'Agregar item al carrito'})
-  @ApiBody({ type: CatalogoDto, description: 'Objeto CatalogoDto a ingresar al carrito'})
+  @ApiBody({ type: ProductoDto, description: 'Objeto ProductoDto a ingresar al carrito'})
   @ApiOkResponse({description: 'Respuesta satisfactoria', type: CarritoDto})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'Los datos ingresados no son válidos'})
-  agregarItemAlCarrito(@Body() item: CatalogoDto): CarritoDto {
+  agregarItemAlCarrito(@Body() item: ProductoDto): CarritoDto {
     return this.carritoService.agregarItemAlCarrito(item);
   }
 
-  // Sumar o quitar 1 unidad de un item
+  
   @Post('sumar-o-quitar/:itemId')
   @ApiOperation({summary: 'Agregar o quitar una unidad de un item del carrito'})
   @ApiParam({ name: 'itemId', type: Number, description: 'id del item a modificar'})
@@ -39,7 +41,7 @@ export class CarritoController {
     return this.carritoService.sumarOQuitarProductoServicioCarrito(itemId);
   }
 
-  // Eliminar un item del carrito por id
+  
   @Delete('eliminar/:itemId')
   @ApiOperation({summary: 'Eliminar un item del carrito'})
   @ApiParam({ name: 'itemId', type: Number, description: 'id del item a eliminar'})
@@ -50,7 +52,7 @@ export class CarritoController {
     return this.carritoService.eliminarItemDelCarrito(Number(itemId));
   }
 
-  // Limpiar todo el carrito
+  
   @Delete('limpiar')
   @ApiOperation({summary: 'Limpiar todo el carrito'})
   @ApiOkResponse({description: 'Respuesta satisfactoria'})
@@ -58,15 +60,24 @@ export class CarritoController {
   limpiarTodoElCarrito(): string {
     return this.carritoService.limpiarTodoElCarrito();
   }
+  @Post('checkout')
+  @ApiOperation({ summary: 'Finalizar la compra y crear un pedido' })
+  @ApiBody({ type: CheckoutDto, description: 'Datos de dirección y pago para el checkout' })
+  @ApiCreatedResponse({ description: 'Pedido creado exitosamente', type: PedidoDto }) // <-- Usar 201 Created
+  @ApiBadRequestResponse({ description: 'El carrito está vacío o los datos no son válidos' })
+  @ApiInternalServerErrorResponse({ description: 'Error inesperado del servidor' })
+  finalizarCompra(@Body() checkoutDto: CheckoutDto): PedidoDto {
+    return this.carritoService.finalizarCompra(checkoutDto);
+  }
 
   // Obtener historial de pedidos
   @Get('historial/:usuarioId')
   @ApiOperation({summary: 'Obtener historial de pedidos de un usuario'})
   @ApiParam({ name: 'usuarioId', type: Number, description: 'id del usuario para obtener pedidos'})
-  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @ApiOkResponse({description: 'Respuesta satisfactoria', type: PedidoDto, isArray: true })
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id del usuario no es válido'})
-  getHistorialDePedidos(@Param('usuarioId', ParseIntPipe) usuarioId: number) {
+  getHistorialDePedidos(@Param('usuarioId', ParseIntPipe) usuarioId: number): PedidoDto[] {
     return this.carritoService.getHistorialDePedidos(usuarioId);
   }
 }

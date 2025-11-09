@@ -1,8 +1,8 @@
 import { Categoria } from "./categoria.entity";
 import { Resenia } from "./resenia.entity";
 
-export type ItemTipo = 'producto' | 'servicio';
-export class Catalogo {
+export type ItemTipo = 'producto'|'servicio';
+export class Producto {
     constructor(
         public id: number,
         public tipo: ItemTipo,

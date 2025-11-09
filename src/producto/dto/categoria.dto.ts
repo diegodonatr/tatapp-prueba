@@ -1,8 +1,15 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsBoolean, IsString, Length } from "class-validator";
+import { IsBoolean, IsInt, IsOptional, IsString, Length, Min } from "class-validator";
 
 export class CategoriaDto {
+
+    @ApiProperty({ example: 1, description: 'ID autogenerado', required: false })
+    @IsOptional() // Hacemos el ID opcional en la validación
+    @IsInt()
+    @Min(1)
+    public id: number;
+
 
     @ApiProperty({ example: 'Belleza', description: 'Categoría Belleza', maxLength: 255})
     @IsString({ message: 'El nombre debe ser texto'})

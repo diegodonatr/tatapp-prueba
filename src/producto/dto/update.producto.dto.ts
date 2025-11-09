@@ -2,9 +2,9 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsBoolean, IsIn, IsInt, IsNumber, IsOptional, IsPositive, IsString, Length, Max, Min } from 'class-validator';
 
-export type ItemTipo = 'producto' | 'servicio';
+export type ItemTipo = 'servicio';
 
-export class UpdateItemCatalogoDto {
+export class UpdateItemProductoDto {
 
   @ApiProperty({ example: 'producto', description: 'Indicar si es producto o servicio', enum: ['producto', 'servicio']})
   @IsString({ message: 'El tipo debe ser un texto'})

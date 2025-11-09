@@ -4,7 +4,7 @@ import { AppService } from './app.service';
 import { EquipoModule } from './equipo/equipo.module';
 import { TataMiddleware } from './tata-middleware/tata.middleware';
 import { ConfigModule } from '@nestjs/config';
-import { CatalogoModule } from './catalogo/catalogo.module';
+import { ProductoModule } from './producto/producto.module';
 import { UsuarioModule } from './usuario/usuario.module';
 import { CarritoModule } from './carrito/carrito.module';
 
@@ -14,7 +14,7 @@ import { CarritoModule } from './carrito/carrito.module';
       isGlobal: true,
       envFilePath: ['.env.example']
     }),
-    EquipoModule, CatalogoModule, UsuarioModule, CarritoModule],
+    EquipoModule, ProductoModule, UsuarioModule, CarritoModule],
   controllers: [AppController],
   providers: [AppService],
 })
