@@ -19,12 +19,12 @@ export class ProductoDto {
 
   @ApiProperty({ example: 'Shampoo', description: 'Nombre del item', maxLength: 255})
   @IsString({ message: 'El nombre debe ser texto'})
-  @Length(5, 255, { message: 'El nombre debe tener entre 5 y 255 caracteres' })
+  @Length(5, 50, { message: 'El nombre debe tener entre 5 y 50 caracteres' })
   nombre: string;
 
   @ApiProperty({ example: 'Shampoo de 1 L anticaspa', description: 'Descripción del producto', minLength: 5, maxLength: 255})
   @IsString({ message: 'La descripción debe ser texto'})
-  @Length(5, 255, { message: 'La descripción debe tener entre 5 y 255 caracteres' })
+  @Length(5, 50, { message: 'La descripción debe tener entre 5 y 255 caracteres' })
   descripcion: string;
 
   @ApiProperty({ example: 1000, description: 'Precio del producto/servicio', minimum: 1})
@@ -52,12 +52,12 @@ export class ProductoDto {
 
   @ApiProperty({ example: '544555', description: 'Ubicación del producto/servicio coordenada X UTM', minLength: 3, maxLength: 6 })
   @IsString({ message: 'La ubicación X debe ser una cadena de texto' })
-  @Length(3, 6, { message: 'La ubicación X debe tener entre 3 y 6 caracteres' })
+  @Length(3, 10, { message: 'La ubicación X debe tener entre 3 y 10 caracteres' })
   ubicacionX: string;
 
   @ApiProperty({ example: '780666', description: 'Ubicación del producto/servicio coordenada Y UTM', minLength: 3, maxLength: 6})
   @IsString({ message: 'La ubicación Y debe ser una cadena de texto' })
-  @Length(3, 6, { message: 'La ubicación Y debe tener entre 3 y 6 caracteres' })
+  @Length(3, 10, { message: 'La ubicación Y debe tener entre 3 y 10 caracteres' })
   ubicacionY: string;
 
   @ApiProperty({ example: 'Excelente producto', description: 'Texto de la reseña', minLength: 5, maxLength: 255 })

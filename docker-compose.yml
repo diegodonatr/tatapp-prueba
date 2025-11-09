@@ -47,7 +47,7 @@ services:
       start_period: 10s
 
   flyway:
-    image: flyway/flyway:9
+    image: flyway/flyway:11
     container_name: tatapp_flyway_local
     command: ["migrate"]
     environment:
@@ -56,7 +56,7 @@ services:
       FLYWAY_PASSWORD: ${DB_PASSWORD}
       FLYWAY_CONNECT_RETRIES: 10
     volumes:
-      - ./flyway/sql:/flyway/sql
+      - ./sql:/flyway/sql
     networks:
       - tatapp-network
     depends_on:

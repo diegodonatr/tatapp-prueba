@@ -6,12 +6,12 @@ export class UsuarioDto {
 
     @ApiProperty({description: 'Nombre del usuario', example: 'Diego', minLength: 5, maxLength: 255})
     @IsString({ message: 'El nombre debe ser texto'})
-    @Length(5, 255, { message: 'El nombre debe tener entre 5 y 255 caracteres' })
+    @Length(5, 20, { message: 'El nombre debe tener entre 5 y 255 caracteres' })
     nombre: string;
 
     @ApiProperty({description: 'Rut del usuario', example: '77777777-7', minLength: 8, maxLength: 10})
     @IsString({ message: 'El rut debe ser cadena de texto'})
-    @Length(8, 10, { message: 'Debe ingresar rut sin puntos ni guiones, entre 8 y 10 caractéres' })
+    @Length(8, 12, { message: 'Debe ingresar rut sin puntos ni guiones, entre 8 y 12 caractéres' })
     rut: string;
 
     @ApiProperty({description: 'Teléfono del usuario', example: '987654321', minLength: 9, maxLength: 9})
@@ -21,7 +21,7 @@ export class UsuarioDto {
 
     @ApiProperty({description: 'Email del usuario', example: 'diego@donat.com', maxLength: 255})
     @IsEmail({}, { message: 'El correo debe tener un formato válido' })
-    @Length(5, 255, { message: 'El correo debe tener entre 5 y 255 caracteres' })
+    @Length(5, 100, { message: 'El correo debe tener entre 5 y 100 caracteres' })
     correo: string;
 
     @ApiProperty({description: 'Tipo de usuario', example: 'cliente', enum: TipoUsuario})

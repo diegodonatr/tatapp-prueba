@@ -2,19 +2,9 @@ CREATE TABLE `USUARIO` (
   `id` VARCHAR(40) PRIMARY KEY,
   `nombre` VARCHAR(20),
   `rut` Varchar(12),
-  `telefono` int,
+  `telefono` VARCHAR(9),
   `correo` VARCHAR(100),
   `tipo` VARCHAR(10)
-);
-
-CREATE TABLE `CARRITO` (
-  `id_usuario` VARCHAR(40)NOT NULL, PRIMARY KEY,
-);
-
-CREATE TABLE `CARRITO_PRODUCTO` (
-  `id_usuario` VARCHAR(40) NOT NULL,
-  `id_producto` VARCHAR(40) NOT NULL,
-  `cantidad` int NOT NULL DEFAULT 1
 );
 
 CREATE TABLE `PRODUCTO` (
@@ -30,6 +20,17 @@ CREATE TABLE `PRODUCTO` (
   `ubicacionY` VARCHAR(10),
   `resenia_texto` VARCHAR(255),
   `resenia_puntaje` int
+);
+
+CREATE TABLE `CARRITO` (
+  `id_usuario` VARCHAR(40) NOT NULL PRIMARY KEY
+);
+
+CREATE TABLE `CARRITO_PRODUCTO` (
+  `id_usuario` VARCHAR(40) NOT NULL,
+  `id_producto` VARCHAR(40) NOT NULL,
+  `cantidad` int NOT NULL DEFAULT 1,
+  PRIMARY KEY (`id_usuario`, `id_producto`)
 );
 
 ALTER TABLE `CARRITO` ADD FOREIGN KEY (`id_usuario`) REFERENCES `USUARIO` (`id`);

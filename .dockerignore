@@ -1,0 +1,18 @@
+# Ignorar la base de datos local
+datos_mysql/
+
+# Ignorar dependencias locales (deben instalarse DENTRO del contenedor)
+node_modules/
+
+# Ignorar logs y archivos del sistema operativo
+npm-debug.log
+.DS_Store
+
+# Ignorar el historial de Git
+.git/
+
+# Ignorar variables de entorno
+.env
+
+# Ignorar el directorio de build (si aplica)
+dist/
