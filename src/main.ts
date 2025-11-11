@@ -8,6 +8,9 @@ import { HttpExceptionFilter } from './http-exception/http-exception.filter';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  
+  app.enableCors();
+
 
   app.useGlobalInterceptors(new RequestInterceptorInterceptor());
 
@@ -28,6 +31,7 @@ async function bootstrap() {
 
   
   const configService: ConfigService = app.get(ConfigService);
+  const port: number = configService.get<number>('PORT') || 3000;
   const pkg = require('../package.json');
 
 
@@ -49,11 +53,11 @@ async function bootstrap() {
     )
     .setVersion(versionProyecto)
     .setLicense(licenciaProyecto, '')
+    .addServer(`http://localhost:${port}`)
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('api/docs', app, document);
-   const port: number = configService.get<number>('PORT') || 3000;
   await app.listen(port, '0.0.0.0');
 }
 bootstrap();

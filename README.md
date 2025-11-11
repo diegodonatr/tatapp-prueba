@@ -16,7 +16,7 @@ Este proyecto corresponde a un **API RESTful** desarrollada con **Nest JS**, la 
 
 ## Requisitos Previos
 
-Para ejecutar el proyecto, asegúrate de contar con **Node JS** en al menos v22.
+Para ejecutar el proyecto, asegúrate de contar con **Node JS** en al menos v22, **Docker:** v20 o superior, **Docker Compose:** v1.29 o superior.
 
 ## Instalación
 
@@ -43,15 +43,24 @@ $ npm install
 
 ## Configuración
 
-1. Se deben completar las siguientes variables de entorno:
-- PORT
-- HOST
-- NODE_ENV
+1.  En la raíz del proyecto, crea un archivo llamado `.env`.
+2.  Completa las siguientes variables de entorno. Son **cruciales** para que Docker Compose pueda levantar la base de datos y la API.
 
-2. Completar valores de estas variables de entorno en archivo .env:
-- PORT: Indicar puerto, por ejemplo **4000**.
-- HOST: Para ejecutar de forma local, indicar **localhost**
-- NODE_ENV: **development** o **production**.
+```bash
+# VARIABLES DE LA APLICACIÓN
+# NODE_ENV=development o production
+NODE_ENV=development
+# Puerto interno del contenedor (debe coincidir con el main.ts)
+PORT=3000
+
+# VARIABLES DE LA BASE DE DATOS (MySQL)
+# Usadas por docker-compose.yml y la API
+DB_HOST=db
+DB_PORT=3306
+DB_NAME=tata_db
+DB_USER=tata_user
+DB_PASSWORD=tata_password
+DB_ROOT_PASSWORD=root_secret
 
 ## Ejecución
 
@@ -97,12 +106,12 @@ grupo-1-backend
 │   │   ├── carrito.service.ts
 │   │   └── carrito.module.ts
 │
-│   ├── catalogo
+│   ├── producto
 │   │   ├── dto
 │   │   ├── entities
-│   │   ├── catalogo.controller.ts
-│   │   ├── catalogo.service.ts
-│   │   └── catalogo.module.ts
+│   │   ├── producto.controller.ts
+│   │   ├── producto.service.ts
+│   │   └── producto.module.ts
 │
 │   ├── equipo
 │   │   ├── dto
