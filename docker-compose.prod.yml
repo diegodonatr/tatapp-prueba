@@ -2,11 +2,11 @@ version: "3.8"
 
 services:
   backend:
-    image: ermin2025/tatapp-api:1.1.1
+    image: ermin2025/tatapp-api:1.1.4
     container_name: grupo1-backend-prod
     restart: always
     ports:
-      - "3306:3306"
+      - "3000:3000"
     env_file:
       - .env
     networks:
@@ -33,6 +33,10 @@ services:
       - tatapp-network
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      interval: 10s       
+      timeout: 5s         
+      retries: 5         
+      start_period: 10s
       
   flyway:
     image: flyway/flyway:11
