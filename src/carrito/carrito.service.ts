@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { ProductoService } from 'src/producto/producto.service';
 import { ProductoDto } from 'src/producto/dto/producto.dto';
 import { CarritoDto } from './dto/carrito.dto';
@@ -25,7 +25,15 @@ export class CarritoService {
   }
 
   sumarOQuitarProductoServicioCarrito(itemId: number): string {
-    return 'Suma 1 o quita 1 de un elemento del carrito';
+        const index = this.carrito.itemsCarrito.findIndex(p => p.id === itemId);
+        
+        if (index === -1) {
+            throw new NotFoundException(`Producto con id ${itemId} no encontrado en el carrito.`);
+        }
+        
+        // Simulación: Si existe, se simula la operación sin manejar cantidades
+        // Para una implementación real, se manejaría un DTO de ItemCarrito con 'cantidad'.
+        return `Se ha simulado la suma/quita de una unidad del producto con id ${itemId}.`;
   }
 
   eliminarItemDelCarrito(itemId: number): string {
@@ -34,7 +42,7 @@ export class CarritoService {
       this.carrito.itemsCarrito.splice(index, 1);
     return `Se eliminará el producto con id ${itemId}`;
   }
-    return `Producto con id ${itemId} no encontrado en el carrito`;
+    throw new NotFoundException(`Producto con id ${itemId} no encontrado en el carrito.`);
 }
 
   limpiarTodoElCarrito(): string {

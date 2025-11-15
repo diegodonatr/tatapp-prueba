@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsBoolean, IsIn, IsInt, IsNumber, IsOptional, IsPositive, IsString, Length, Max, Min } from 'class-validator';
 
-export type ItemTipo = 'producto' | 'servicio';
+export type ItemTipo = 'producto';
 
 export class ProductoDto {
 
@@ -12,9 +12,9 @@ export class ProductoDto {
   @Min(1)
   public id: number;
 
-  @ApiProperty({ example: 'producto', description: 'Indicar si es producto o servicio', enum: ['producto', 'servicio']})
+  @ApiProperty({ example: 'producto', description: 'Indicar el producto'})
   @IsString({ message: 'El tipo debe ser un texto'})
-  @IsIn(['producto', 'servicio'], { message: 'El tipo debe ser "producto" o "servicio"' })
+  @IsIn(['producto'], { message: 'El tipo debe ser "producto" ' })
   tipo: 'producto' | 'servicio';
 
   @ApiProperty({ example: 'Shampoo', description: 'Nombre del item', maxLength: 255})
@@ -38,7 +38,7 @@ export class ProductoDto {
   @IsBoolean({ message: 'El valor de enOferta debe ser verdadero o falso' })
   enOferta: boolean;
 
-  @ApiProperty({ example: 10, description: 'Indica cantidad de descuento del producto/servicio', minimum: 0, maximum: 100 })
+  @ApiProperty({ example: 10, description: 'Indica cantidad de descuento del producto', minimum: 0, maximum: 100 })
   @IsInt({ message: 'El descuento debe ser un número entero' })
   @Min(0, { message: 'El descuento no puede ser menor que 0' })
   @Max(100, { message: 'El descuento no puede superar el 100%' })
@@ -50,12 +50,12 @@ export class ProductoDto {
   @IsPositive({ message: 'El ID de la categoría debe ser mayor que 0' })
   idCategoria: number;
 
-  @ApiProperty({ example: '544555', description: 'Ubicación del producto/servicio coordenada X UTM', minLength: 3, maxLength: 6 })
+  @ApiProperty({ example: '544555', description: 'Ubicación del producto coordenada X UTM', minLength: 3, maxLength: 6 })
   @IsString({ message: 'La ubicación X debe ser una cadena de texto' })
   @Length(3, 10, { message: 'La ubicación X debe tener entre 3 y 10 caracteres' })
   ubicacionX: string;
 
-  @ApiProperty({ example: '780666', description: 'Ubicación del producto/servicio coordenada Y UTM', minLength: 3, maxLength: 6})
+  @ApiProperty({ example: '780666', description: 'Ubicación del producto coordenada Y UTM', minLength: 3, maxLength: 6})
   @IsString({ message: 'La ubicación Y debe ser una cadena de texto' })
   @Length(3, 10, { message: 'La ubicación Y debe tener entre 3 y 10 caracteres' })
   ubicacionY: string;

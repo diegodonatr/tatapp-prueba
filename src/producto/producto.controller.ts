@@ -16,14 +16,14 @@ export class ProductoController {
   getTodoElProducto(): ProductoDto[] {
     return this.productoService.getTodoElProducto();
   }
-
   
   @Get('categoria/:categoriaId')
   @ApiOperation({summary: 'Filtrar producto por categoría'})
-  @ApiParam({ name: 'productoId', type: 'number', description: 'id del producto'})
+  @ApiParam({ name: 'categoriaId', type: 'number', description: 'id de la categoria para filtrar'})
   @ApiOkResponse({description: 'Respuesta satisfactoria', isArray: true, type: ProductoDto})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id de la categoría no es válido'})
+  @ApiNotFoundResponse({description: 'Categoría no encontrada o sin productos'})
   filtrarProductoByCategoriaId(@Param('categoriaId', ParseIntPipe) categoriaId: number): ProductoDto[] {
     return this.productoService.filtrarProductoByCategoriaId(categoriaId);
   }
@@ -42,11 +42,12 @@ export class ProductoController {
 
 
   @Get('item/:idItem')
-  @ApiOperation({summary: 'Obtener el detalle de un producto o servicio'})
-  @ApiParam({ name: 'idItem', type: 'number', description: 'id del producto o servicio'})
+  @ApiOperation({summary: 'Obtener el detalle de un producto'})
+  @ApiParam({ name: 'idItem', type: 'number', description: 'id del producto'})
   @ApiOkResponse({description: 'Respuesta satisfactoria', isArray: false, type: ProductoDto})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id del producto no es válido'})
+  @ApiNotFoundResponse({description: 'Producto o servicio con ID no encontrado'})
   getDetalleItem(@Param('idItem', ParseIntPipe) idItem: number): (ProductoDto | undefined) {
     return this.productoService.getDetalleItem(idItem)
   }
@@ -58,6 +59,7 @@ export class ProductoController {
   @ApiOkResponse({description: 'Respuesta satisfactoria', isArray: false, type: ProductoDto})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id del producto no es válido'})
+  @ApiNotFoundResponse({description: 'La categoría especificada no existe'})
   agregarProducto(@Body() nuevoItem: ProductoDto): ProductoDto {
     return this.productoService.agregarItemAlProducto(nuevoItem);
   }
@@ -81,11 +83,15 @@ export class ProductoController {
   }
 
 
-  @Put(':itemId')
-  @ApiOkResponse({description: 'Respuesta satisfactoria', isArray: false, type: ProductoDto})
-  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
-  @ApiBadRequestResponse({description: 'El id del producto/servicio no es válido'})
-  updateProduct(@Param('itemId', ParseIntPipe) itemId: number, @Body() UpdateItemProductoDto: UpdateItemProductoDto) {
-  return this.productoService.editarItemProducto(itemId, UpdateItemProductoDto)
-}
+ @Put(':itemId')
+    @ApiOperation({summary: 'Actualizar un item (producto o servicio) existente'})
+    @ApiParam({ name: 'itemId', type: Number, description: 'id del item a actualizar'})
+    @ApiBody({ type: UpdateItemProductoDto, description: 'Datos parciales del item a actualizar'})
+    @ApiOkResponse({description: 'Item actualizado satisfactoriamente', isArray: false, type: ProductoDto})
+    @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
+    @ApiBadRequestResponse({description: 'Los datos ingresados no son válidos'})
+    @ApiNotFoundResponse({description: 'Producto o servicio con ID no encontrado / Categoría destino no existe'})
+    updateProduct(@Param('itemId', ParseIntPipe) itemId: number, @Body() updateItemProductoDto: UpdateItemProductoDto): ProductoDto {
+        return this.productoService.editarItemProducto(itemId, updateItemProductoDto)
+    }
 }

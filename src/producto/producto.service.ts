@@ -28,21 +28,21 @@ export class ProductoService {
     this.categorias = [];
     this.resenias = [];
     this.usuarios = [];
-    this.nextProductoId = 1;  //nuevo//
-    this.nextCategoriaId = 1;  //nuevo//
+    this.nextProductoId = 1;  
+    this.nextCategoriaId = 1;  
 
     const dummyCategoriaDto1 = new CategoriaDto();
-    dummyCategoriaDto1.id = this.nextCategoriaId++; // 1
+    dummyCategoriaDto1.id = this.nextCategoriaId++; 
     dummyCategoriaDto1.nombre = 'Alimentos';
     dummyCategoriaDto1.activa = true;
 
     const dummyCategoriaDto2 = new CategoriaDto();
-    dummyCategoriaDto2.id = this.nextCategoriaId++; // 2
+    dummyCategoriaDto2.id = this.nextCategoriaId++; 
     dummyCategoriaDto2.nombre = 'Salud';
     dummyCategoriaDto2.activa = true;
 
     const dummyCategoriaDto3 = new CategoriaDto();
-    dummyCategoriaDto3.id = this.nextCategoriaId++; // 3
+    dummyCategoriaDto3.id = this.nextCategoriaId++;
     dummyCategoriaDto3.nombre = 'Belleza';
     dummyCategoriaDto3.activa = true;
 
@@ -121,11 +121,30 @@ export class ProductoService {
   }
 
   filtrarProductoByCategoriaId(categoriaId: number): ProductoDto[] {
-    return this.producto.filter((elemento) => elemento.idCategoria === categoriaId);
-  }
+        const productosFiltrados = this.producto.filter((elemento) => elemento.idCategoria === categoriaId);
+        if (productosFiltrados.length === 0) {
+            throw new NotFoundException(`No se encontraron productos para la categoría con ID ${categoriaId}`);
+        }
+        // ⚠️ Podrías considerar lanzar NotFoundException si productosFiltrados.length === 0
+        return productosFiltrados;
+    }
 
-  filtrarProductoByTexto(texto: string): ProductoDto[] {
-    return this.producto.filter((elemento) => elemento.nombre.includes(texto));
+    filtrarProductoByTexto(texto: string): ProductoDto[] {
+        if (!texto || texto.trim() === '') {
+             throw new NotFoundException(`Debe ingresar un texto para realizar la búsqueda.`);
+        }
+        const textoLowerCase = texto ? texto.toLowerCase() : '';
+        const productosFiltrados = this.producto.filter((elemento) => 
+            elemento.nombre.toLowerCase().includes(textoLowerCase) ||
+            elemento.descripcion.toLowerCase().includes(textoLowerCase)
+        );
+        
+        if (productosFiltrados.length === 0) {
+             // 🛠️ Agregada NotFoundException
+            throw new NotFoundException(`No se encontraron productos con el texto: "${texto}"`); 
+        }
+
+        return productosFiltrados;
   }
  
   getDetalleItem(idItem: number): ProductoDto {
@@ -159,6 +178,7 @@ export class ProductoService {
   
     
   }
+ 
 
   // Servicios para el Home:
 
@@ -184,14 +204,24 @@ export class ProductoService {
     // 2. Obtener la referencia al item actual
     const itemActual = this.producto[itemIndex];
 
-    // 3. Aplicar las actualizaciones
-    // Object.assign actualiza las propiedades del itemActual
-    // con las propiedades quevienen en updateItemProductoDto
-    const itemActualizado = Object.assign(itemActual, updateItemProductoDto);
+  // 3. Validar si la nueva categoría existe (si se está actualizando)
+        if (updateItemProductoDto.idCategoria) {
+            const categoria = this.categorias.find(
+                (c) => c.id === updateItemProductoDto.idCategoria,
+            );
+            if (!categoria) {
+                 throw new NotFoundException(
+                    `La categoría con ID ${updateItemProductoDto.idCategoria} no existe`,
+                );
+            }
+        }
 
-    // 4. Reemplazar en el array
-    this.producto[itemIndex] = itemActualizado;
+        // 4. Aplicar las actualizaciones
+        const itemActualizado = Object.assign(itemActual, updateItemProductoDto);
 
-    return itemActualizado;
-  }
-}
+        // 5. Reemplazar en el array
+        this.producto[itemIndex] = itemActualizado;
+
+        return itemActualizado;
+      }
+    }

@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Delete, Param, Body, ParseIntPipe } from '@nestjs/common';
 import { CarritoService } from './carrito.service';
 import { ProductoDto } from 'src/producto/dto/producto.dto';
-import { ApiOperation, ApiBody, ApiOkResponse, ApiInternalServerErrorResponse, ApiBadRequestResponse, ApiParam, ApiCreatedResponse } from '@nestjs/swagger';
+import { ApiOperation, ApiBody, ApiOkResponse, ApiInternalServerErrorResponse, ApiBadRequestResponse, ApiParam, ApiCreatedResponse, ApiNotFoundResponse } from '@nestjs/swagger';
 import { CarritoDto } from './dto/carrito.dto';
 import { CheckoutDto } from './dto/checkout.dto';
 import { PedidoDto } from './dto/pedido.dto';
@@ -37,6 +37,7 @@ export class CarritoController {
   @ApiOkResponse({description: 'Respuesta satisfactoria'})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id del item no es válido'})
+  @ApiNotFoundResponse({description: 'El item no se encontró en el carrito'})
   sumarOQuitarProductoServicioCarrito(@Param('itemId', ParseIntPipe) itemId: number): string {
     return this.carritoService.sumarOQuitarProductoServicioCarrito(itemId);
   }
@@ -48,6 +49,7 @@ export class CarritoController {
   @ApiOkResponse({description: 'Respuesta satisfactoria'})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id del item no es válido'})
+  @ApiNotFoundResponse({description: 'El item no se encontró en el carrito'})
   eliminarItemDelCarrito(@Param('itemId', ParseIntPipe) itemId: number): string {
     return this.carritoService.eliminarItemDelCarrito(Number(itemId));
   }
@@ -77,6 +79,7 @@ export class CarritoController {
   @ApiOkResponse({description: 'Respuesta satisfactoria', type: PedidoDto, isArray: true })
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id del usuario no es válido'})
+  @ApiNotFoundResponse({description: 'Usuario o historial no encontrado'})
   getHistorialDePedidos(@Param('usuarioId', ParseIntPipe) usuarioId: number): PedidoDto[] {
     return this.carritoService.getHistorialDePedidos(usuarioId);
   }
