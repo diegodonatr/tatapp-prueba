@@ -30,16 +30,15 @@ export class CarritoController {
     return this.carritoService.agregarItemAlCarrito(item);
   }
 
-  
-  @Post('sumar-o-quitar/:itemId')
-  @ApiOperation({summary: 'Agregar o quitar una unidad de un item del carrito'})
-  @ApiParam({ name: 'itemId', type: Number, description: 'id del item a modificar'})
-  @ApiOkResponse({description: 'Respuesta satisfactoria'})
+  @Post('agregar/:itemId') 
+  @ApiOperation({summary: 'Agregar item al carrito por su ID de catálogo'})
+  @ApiParam({ name: 'itemId', type: Number, description: 'ID del item (producto o servicio) disponible en el catálogo'})
+  @ApiOkResponse({description: 'Item agregado satisfactoriamente', type: CarritoDto})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
-  @ApiBadRequestResponse({description: 'El id del item no es válido'})
-  @ApiNotFoundResponse({description: 'El item no se encontró en el carrito'})
-  sumarOQuitarProductoServicioCarrito(@Param('itemId', ParseIntPipe) itemId: number): string {
-    return this.carritoService.sumarOQuitarProductoServicioCarrito(itemId);
+  @ApiBadRequestResponse({description: 'El ID del item no es válido'})
+  @ApiNotFoundResponse({description: 'El item no existe en el catálogo'})
+  agregarItemAlCarritoPorId(@Param('itemId', ParseIntPipe) itemId: number): CarritoDto {
+      return this.carritoService.agregarItemAlCarritoPorId(itemId);
   }
 
   

@@ -19,7 +19,7 @@ export class PedidoDto {
     @IsArray()
     public items: ProductoDto[];
 
-    @ApiProperty({ example: 25990, description: 'Total de la compra' })
+    @ApiProperty({ example: 1000, description: 'Total de la compra' })
     @IsNumber()
     @IsPositive()
     public total: number;

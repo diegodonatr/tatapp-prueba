@@ -1,8 +1,15 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { TipoUsuario } from "../enum/tipo-usuario.enum";
-import { IsEmail, IsEnum, IsString, Length } from "class-validator";
+import { IsEmail, IsEnum, IsInt, IsOptional, IsPositive, IsString, Length } from "class-validator";
 
 export class UsuarioDto {
+
+    // 🛠️ Campo ID agregado y marcado como opcional
+    @ApiProperty({ example: 1, description: 'ID autogenerado', required: false })
+    @IsOptional() 
+    @IsInt({ message: 'El ID debe ser un número entero' })
+    @IsPositive({ message: 'El ID debe ser positivo' })
+    public id?: number; // Lo hacemos opcional en TypeScript para la creación
 
     @ApiProperty({description: 'Nombre del usuario', example: 'Diego', minLength: 5, maxLength: 255})
     @IsString({ message: 'El nombre debe ser texto'})

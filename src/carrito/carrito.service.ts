@@ -12,28 +12,33 @@ export class CarritoService {
   private nextPedidoId = 1 ;
 
   constructor(private readonly productoService: ProductoService){
-    this.carrito.itemsCarrito = this.productoService.cargarProductoDummy();
+   // this.carrito.itemsCarrito = this.productoService.cargarProductoDummy();
   };
-
   agregarItemAlCarrito(item: ProductoDto): CarritoDto {
-    this.carrito.itemsCarrito.push(item);
-    return this.carrito;
+        this.carrito.itemsCarrito.push(item);
+        return this.carrito;
+  }
+
+  agregarItemAlCarritoPorId(itemId: number): CarritoDto {
+        // Usa ProductoService para obtener el ProductoDto del catálogo
+        let item: ProductoDto;
+        try {
+            item = this.productoService.getDetalleItem(itemId);
+        } catch (error) {
+            // Si el producto no existe en el catálogo, lanza un error 404
+            if (error instanceof NotFoundException) {
+                throw new NotFoundException(`Producto con ID ${itemId} no encontrado en el catálogo.`);
+            }
+            throw error;
+        }
+
+        // Agrega el item encontrado al carrito
+        this.carrito.itemsCarrito.push(item);
+        return this.carrito;
   }
 
   mostrarResumenDelCarrito(): CarritoDto{
     return this.carrito;
-  }
-
-  sumarOQuitarProductoServicioCarrito(itemId: number): string {
-        const index = this.carrito.itemsCarrito.findIndex(p => p.id === itemId);
-        
-        if (index === -1) {
-            throw new NotFoundException(`Producto con id ${itemId} no encontrado en el carrito.`);
-        }
-        
-        // Simulación: Si existe, se simula la operación sin manejar cantidades
-        // Para una implementación real, se manejaría un DTO de ItemCarrito con 'cantidad'.
-        return `Se ha simulado la suma/quita de una unidad del producto con id ${itemId}.`;
   }
 
   eliminarItemDelCarrito(itemId: number): string {

@@ -93,6 +93,7 @@ export class ProductoService {
     dummyItemProductoDto1.descripcion = 'Bolsa de leche en polvo';
     dummyItemProductoDto1.precio = 5990;
     dummyItemProductoDto1.enOferta = true;
+    dummyItemProductoDto1.descuento = 10;
     dummyItemProductoDto1.idCategoria = 1;
     dummyItemProductoDto1.ubicacionX = '888555';
     dummyItemProductoDto1.ubicacionY = '789555';
@@ -101,11 +102,12 @@ export class ProductoService {
 
     const dummyItemProductoDto2 = new ProductoDto();
     dummyItemProductoDto2.id = this.nextProductoId++; // 2
-    dummyItemProductoDto2.tipo = 'servicio';
-    dummyItemProductoDto2.nombre = 'Tintura completa';
-    dummyItemProductoDto2.descripcion = 'Servicio tinte de cabello';
+    dummyItemProductoDto2.tipo = 'producto';
+    dummyItemProductoDto2.nombre = 'Shampoo cubre canas';
+    dummyItemProductoDto2.descripcion = 'Producto para cambiar, cubrir canas o realzar el color del cabello';
     dummyItemProductoDto2.precio = 25000;
     dummyItemProductoDto2.enOferta = true;
+    dummyItemProductoDto2.descuento = 5;
     dummyItemProductoDto2.idCategoria = 2;
     dummyItemProductoDto2.ubicacionX = '888555';
     dummyItemProductoDto2.ubicacionY = '789555';

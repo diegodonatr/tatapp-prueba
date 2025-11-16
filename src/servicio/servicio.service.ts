@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { ServicioDto } from './servicio.dto';
 import { CategoriaDto } from 'src/producto/dto/categoria.dto'; // Usamos el DTO de categoría existente
+import { UpdateServicioDto } from './update-servicio.dto';
 
 @Injectable()
 export class ServicioService {
@@ -11,15 +12,21 @@ export class ServicioService {
     private categorias: CategoriaDto[] = [
         { id: 1, nombre: 'Salud', activa: true } as CategoriaDto,
         { id: 2, nombre: 'Belleza', activa: true } as CategoriaDto,
+        { id: 3, nombre: 'Tecnologia', activa: true} as CategoriaDto,
     ];
 
     constructor() {
         this.cargarServiciosDummy();
     }
+    getAllCategoriasServicio(): CategoriaDto[] {
+        // En una aplicación real, esto llamaría a un CategoryService o la base de datos.
+        // Aquí retornamos las categorías dummy que inicializamos.
+        return this.categorias;
+    }
 
     cargarServiciosDummy(): ServicioDto[] {
         this.servicios = [];
-        this.nextServicioId = 2;
+        this.nextServicioId = 1;
 
         const dummyServicio1: ServicioDto = {
             id: this.nextServicioId++,
@@ -71,5 +78,43 @@ export class ServicioService {
         servicioNuevo.id = this.nextServicioId++;
         this.servicios.push(servicioNuevo);
         return servicioNuevo;
+    }
+
+    modificarServicio(id: number, updateData: UpdateServicioDto): ServicioDto {
+        const index = this.servicios.findIndex(s => s.id === id);
+
+        if (index === -1) {
+            throw new NotFoundException(`Servicio con ID ${id} no encontrado para modificar.`);
+        }
+
+        const servicioActual = this.servicios[index];
+
+        // 1. Validar si la nueva categoría existe (si se está actualizando)
+        if (updateData.idCategoria) {
+             const categoria = this.categorias.find(c => c.id === updateData.idCategoria);
+             if (!categoria) {
+                 throw new NotFoundException(`La categoría con ID ${updateData.idCategoria} no existe.`);
+             }
+        }
+
+        // 2. Aplicar las actualizaciones al objeto existente
+        const servicioActualizado = Object.assign(servicioActual, updateData);
+
+        // 3. Reemplazar en el array (opcional si Object.assign ya lo modificó por referencia)
+        this.servicios[index] = servicioActualizado;
+
+        return servicioActualizado;
+    }
+    eliminarServicio(id: number): { mensaje: string } {
+        const index = this.servicios.findIndex(s => s.id === id);
+
+        if (index === -1) {
+            throw new NotFoundException(`Servicio con ID ${id} no encontrado para eliminar.`);
+        }
+
+        // Eliminar 1 elemento en la posición 'index'
+        this.servicios.splice(index, 1);
+
+        return { mensaje: `Servicio con ID ${id} eliminado satisfactoriamente.` };
     }
 }
