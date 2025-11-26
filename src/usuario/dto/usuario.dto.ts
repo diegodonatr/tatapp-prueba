@@ -4,7 +4,7 @@ import { IsEmail, IsEnum, IsInt, IsOptional, IsPositive, IsString, Length } from
 
 export class UsuarioDto {
 
-    // 🛠️ Campo ID agregado y marcado como opcional
+    // Campo ID agregado y marcado como opcional
     @ApiProperty({ example: 1, description: 'ID autogenerado', required: false })
     @IsOptional() 
     @IsInt({ message: 'El ID debe ser un número entero' })
@@ -13,7 +13,7 @@ export class UsuarioDto {
 
     @ApiProperty({description: 'Nombre del usuario', example: 'Diego', minLength: 5, maxLength: 255})
     @IsString({ message: 'El nombre debe ser texto'})
-    @Length(5, 20, { message: 'El nombre debe tener entre 5 y 255 caracteres' })
+    @Length(5, 20, { message: 'El nombre debe tener entre 5 y 20 caracteres' })
     nombre: string;
 
     @ApiProperty({description: 'Rut del usuario', example: '77777777-7', minLength: 8, maxLength: 10})
@@ -33,5 +33,5 @@ export class UsuarioDto {
 
     @ApiProperty({description: 'Tipo de usuario', example: 'cliente', enum: TipoUsuario})
     @IsEnum(TipoUsuario, { message: 'El tipo de usuario debe ser uno de los valores permitidos' })
-    tipo: TipoUsuario
+    tipo: TipoUsuario;
 }

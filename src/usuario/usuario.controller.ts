@@ -1,6 +1,6 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe, Query } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe, Query, HttpCode, HttpStatus } from '@nestjs/common';
 import { UsuarioService } from './usuario.service';
-import { ApiBadRequestResponse, ApiBody, ApiInternalServerErrorResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiParam, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { ApiBadRequestResponse, ApiBody, ApiCreatedResponse, ApiInternalServerErrorResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiParam, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { UsuarioDto } from './dto/usuario.dto';
 import { TipoUsuario } from './enum/tipo-usuario.enum';
 @ApiTags('Usuario')
@@ -9,49 +9,61 @@ export class UsuarioController {
   constructor(private readonly usuarioService: UsuarioService) {}
 
   @Get()
-  @ApiOperation({summary: 'Obtener todos los usuarios'})
-  @ApiOkResponse({description: 'Respuesta satisfactoria', isArray: true, type: UsuarioDto})
-  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
-  @ApiNotFoundResponse({description: 'No se encontraron usuarios registrados'})
+  @ApiOperation({ summary: 'Obtener todos los usuarios' })
+  @ApiOkResponse({ description: 'Respuesta satisfactoria', isArray: true, type: UsuarioDto })
+  @ApiInternalServerErrorResponse({ description: 'Error inesperado del servidor' })
   getAllUsuarios(): UsuarioDto[] {
     return this.usuarioService.getAllUsuarios();
   }
 
-  @Get(':usuarioId')
-  @ApiOperation({summary: 'Encontrar un usuario según su ID'})
-  @ApiParam({ name: 'usuarioId', type: 'number', description: 'id del usuario'})
-  @ApiOkResponse({description: 'Respuesta satisfactoria', isArray: false, type: UsuarioDto})
-  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
-  @ApiBadRequestResponse({description: 'El id del usuario no es válido'})
-  @ApiNotFoundResponse({description: 'Usuario no encontrado'})
-  getUsuarioById(@Param('usuarioId', ParseIntPipe) usuarioId: number): UsuarioDto {
-    return this.usuarioService.getUsuarioById(usuarioId);
+  @Get(':id')
+  @ApiOperation({ summary: 'Obtener usuario por id' })
+  @ApiParam({ name: 'id', type: Number })
+  @ApiOkResponse({ description: 'Usuario encontrado', type: UsuarioDto })
+  @ApiNotFoundResponse({ description: 'Usuario no encontrado' })
+  getUsuarioById(@Param('id', ParseIntPipe) id: number): UsuarioDto {
+    return this.usuarioService.getUsuarioById(id);
   }
 
-
-  @Post('crear')
-  @ApiOperation({summary: 'Crear un nuevo usuario'})
-  @ApiBody({ type: UsuarioDto, description: 'Objeto UsuarioDto para crear Usuario nuevo'})
-  @ApiOkResponse({description: 'Respuesta satisfactoria', type: UsuarioDto})
-  @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
-  @ApiBadRequestResponse({description: 'Los datos ingresados no son válidos'})
-  @ApiNotFoundResponse({description: 'Los datos ingresados no son validos'})
-  agregarUsuario(@Body() nuevoUsuario: UsuarioDto): UsuarioDto {
-    return this.usuarioService.crearNuevoUsuario(nuevoUsuario);
+  @Get('filter/by-type')
+  @ApiOperation({ summary: 'Filtrar usuarios por Tipo (cliente, proveedor, admin)' })
+  @ApiQuery({
+    name: 'tipo',
+    type: 'string',
+    description: 'Tipo de usuario para filtrar',
+    enum: TipoUsuario,
+  })
+  @ApiOkResponse({ description: 'Respuesta satisfactoria', isArray: true, type: UsuarioDto })
+  @ApiBadRequestResponse({ description: 'El tipo de usuario ingresado no es válido' })
+  filtrarUsuariosPorTipo(@Query('tipo') tipo: TipoUsuario): UsuarioDto[] {
+    return this.usuarioService.filtrarUsuarioPorTipo(tipo);
   }
-  @Get('listado/filtrar') 
-    @ApiOperation({summary: 'Filtrar usuarios por Tipo (cliente, proveedor, admin)'})
-    @ApiQuery({ 
-        name: 'tipo', 
-        type: 'string', 
-        description: 'Tipo de usuario para filtrar',
-        enum: TipoUsuario, 
-    })
-    @ApiOkResponse({description: 'Respuesta satisfactoria', isArray: true, type: UsuarioDto})
-    @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
-    @ApiBadRequestResponse({description: 'El tipo de usuario ingresado no es válido'})
-    @ApiNotFoundResponse({description: 'No se encontraron usuarios para el tipo especificado'})
-    filtrarUsuariosPorTipo(@Query('tipo') tipo: TipoUsuario): UsuarioDto[] {
-        return this.usuarioService.filtrarUsuarioPorTipo(tipo);
-    }
+
+  @Post()
+  @ApiOperation({ summary: 'Crear nuevo usuario' })
+  @ApiBody({ type: UsuarioDto })
+  @ApiCreatedResponse({ description: 'Usuario creado', type: UsuarioDto })
+  @ApiBadRequestResponse({ description: 'Error de validación o correo duplicado' })
+  @HttpCode(HttpStatus.CREATED)
+  crear(@Body() dto: UsuarioDto): UsuarioDto {
+    return this.usuarioService.crearNuevoUsuario(dto);
+  }
+
+  @Patch(':id')
+  @ApiOperation({ summary: 'Actualizar usuario' })
+  @ApiParam({ name: 'id', type: Number })
+  @ApiOkResponse({ description: 'Usuario actualizado', type: UsuarioDto })
+  @ApiNotFoundResponse({ description: 'Usuario no encontrado' })
+  actualizar(@Param('id', ParseIntPipe) id: number, @Body() cambios: Partial<UsuarioDto>): UsuarioDto {
+    return this.usuarioService.actualizarUsuario(id, cambios);
+  }
+
+  @Delete(':id')
+  @ApiOperation({ summary: 'Eliminar usuario' })
+  @ApiParam({ name: 'id', type: Number })
+  @ApiOkResponse({ description: 'Usuario eliminado' })
+  @ApiNotFoundResponse({ description: 'Usuario no encontrado' })
+  eliminar(@Param('id', ParseIntPipe) id: number) {
+    return this.usuarioService.eliminarUsuario(id);
+  }
 }
