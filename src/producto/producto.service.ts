@@ -1,5 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { Categoria } from './entities/categoria.entity';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { TipoUsuario } from 'src/usuario/enum/tipo-usuario.enum';
 import { ProductoDto } from './dto/producto.dto';
 import { CategoriaDto } from './dto/categoria.dto';
@@ -118,41 +117,40 @@ export class ProductoService {
     return this.producto;
   }
 
-  getTodoElProducto(): ProductoDto[] {
+   getTodoElProducto(): ProductoDto[] {
     return this.producto;
   }
 
   filtrarProductoByCategoriaId(categoriaId: number): ProductoDto[] {
-        const productosFiltrados = this.producto.filter((elemento) => elemento.idCategoria === categoriaId);
-        if (productosFiltrados.length === 0) {
-            throw new NotFoundException(`No se encontraron productos para la categoría con ID ${categoriaId}`);
-        }
-        // ⚠️ Podrías considerar lanzar NotFoundException si productosFiltrados.length === 0
-        return productosFiltrados;
+    const productosFiltrados = this.producto.filter((elemento) => elemento.idCategoria === categoriaId);
+    if (productosFiltrados.length === 0) {
+      throw new NotFoundException(`No se encontraron productos para la categoría con ID ${categoriaId}`);
+    }
+    return productosFiltrados;
+  }
+
+  filtrarProductoByTexto(texto: string): ProductoDto[] {
+    // Si el input está vacío es un error de cliente
+    if (!texto || texto.trim() === '') {
+      throw new BadRequestException(`Debe ingresar un texto para realizar la búsqueda.`);
+    }
+    const textoLowerCase = texto.toLowerCase();
+    const productosFiltrados = this.producto.filter((elemento) => {
+      const nombre = elemento.nombre ? elemento.nombre.toLowerCase() : '';
+      const descripcion = elemento.descripcion ? elemento.descripcion.toLowerCase() : '';
+      return nombre.includes(textoLowerCase) || descripcion.includes(textoLowerCase);
+    });
+
+    if (productosFiltrados.length === 0) {
+      throw new NotFoundException(`No se encontraron productos con el texto: "${texto}"`);
     }
 
-    filtrarProductoByTexto(texto: string): ProductoDto[] {
-        if (!texto || texto.trim() === '') {
-             throw new NotFoundException(`Debe ingresar un texto para realizar la búsqueda.`);
-        }
-        const textoLowerCase = texto ? texto.toLowerCase() : '';
-        const productosFiltrados = this.producto.filter((elemento) => 
-            elemento.nombre.toLowerCase().includes(textoLowerCase) ||
-            elemento.descripcion.toLowerCase().includes(textoLowerCase)
-        );
-        
-        if (productosFiltrados.length === 0) {
-             // 🛠️ Agregada NotFoundException
-            throw new NotFoundException(`No se encontraron productos con el texto: "${texto}"`); 
-        }
-
-        return productosFiltrados;
+    return productosFiltrados;
   }
- 
+
   getDetalleItem(idItem: number): ProductoDto {
     const item = this.producto.find((p) => p.id === idItem);
     if (!item) {
-      // Importante: Lanza un error si no se encuentra
       throw new NotFoundException(`Producto con ID ${idItem} no encontrado`);
     }
     return item;
@@ -160,70 +158,77 @@ export class ProductoService {
 
   agregarItemAlProducto(itemNuevo: ProductoDto): ProductoDto {
     // Validamos que la categoría exista
-    const categoria = this.categorias.find(
-      (c) => c.id === itemNuevo.idCategoria,
-    );
+    const categoria = this.categorias.find((c) => c.id === itemNuevo.idCategoria);
     if (!categoria) {
-      throw new NotFoundException(
-        `La categoría con ID ${itemNuevo.idCategoria} no existe`,
-      );
+      throw new NotFoundException(`La categoría con ID ${itemNuevo.idCategoria} no existe`);
     }
 
-    // (Opcional: crear la reseña en this.resenias)
-    // ...
+    // Validar duplicidad por nombre o sku (si manejas sku en DTO)
+    if (itemNuevo.nombre && this.existsByName(itemNuevo.nombre)) {
+      throw new BadRequestException(`Ya existe un producto con el nombre: "${itemNuevo.nombre}"`);
+    }
+    if ((itemNuevo as any).sku && this.existsBySku((itemNuevo as any).sku)) {
+      throw new BadRequestException(`Ya existe un producto con el SKU: "${(itemNuevo as any).sku}"`);
+    }
 
-    // Asignamos un nuevo ID
-    itemNuevo.id = this.nextProductoId++;
-
-    this.producto.push(itemNuevo);
-    return itemNuevo;
-  
-    
+    // Asignamos un nuevo ID y creamos copia para evitar mutar el objeto externo
+    const nuevo: ProductoDto = { ...itemNuevo, id: this.nextProductoId++ };
+    this.producto.push(nuevo);
+    return nuevo;
   }
- 
 
   // Servicios para el Home:
-
   getAllCategorias(): CategoriaDto[] {
     return this.categorias;
   }
 
   getOfertas(): ProductoDto[] {
-    // Filtra por la propiedad enOferta, no solo el primero
     return this.producto.filter((p) => p.enOferta === true);
   }
 
-  editarItemProducto(
-    itemId: number,
-    updateItemProductoDto: UpdateItemProductoDto,
-  ): ProductoDto {
-    // 1. Encontrar el producto
+  editarItemProducto(itemId: number, updateItemProductoDto: UpdateItemProductoDto): ProductoDto {
     const itemIndex = this.producto.findIndex((p) => p.id === itemId);
     if (itemIndex === -1) {
       throw new NotFoundException(`Producto con ID ${itemId} no encontrado`);
     }
 
-    // 2. Obtener la referencia al item actual
     const itemActual = this.producto[itemIndex];
 
-  // 3. Validar si la nueva categoría existe (si se está actualizando)
-        if (updateItemProductoDto.idCategoria) {
-            const categoria = this.categorias.find(
-                (c) => c.id === updateItemProductoDto.idCategoria,
-            );
-            if (!categoria) {
-                 throw new NotFoundException(
-                    `La categoría con ID ${updateItemProductoDto.idCategoria} no existe`,
-                );
-            }
-        }
-
-        // 4. Aplicar las actualizaciones
-        const itemActualizado = Object.assign(itemActual, updateItemProductoDto);
-
-        // 5. Reemplazar en el array
-        this.producto[itemIndex] = itemActualizado;
-
-        return itemActualizado;
+    // Validar si la nueva categoría existe (si se está actualizando)
+    if (updateItemProductoDto.idCategoria !== undefined && updateItemProductoDto.idCategoria !== null) {
+      const categoria = this.categorias.find((c) => c.id === updateItemProductoDto.idCategoria);
+      if (!categoria) {
+        throw new NotFoundException(`La categoría con ID ${updateItemProductoDto.idCategoria} no existe`);
       }
     }
+
+    // Si se actualiza nombre o sku, validar duplicidad (evitar chocar con otros items)
+    if (updateItemProductoDto.nombre && this.producto.some(p => p.id !== itemId && p.nombre.toLowerCase() === updateItemProductoDto.nombre.toLowerCase())) {
+      throw new BadRequestException(`Ya existe otro producto con el nombre "${updateItemProductoDto.nombre}"`);
+    }
+    if ((updateItemProductoDto as any).sku && this.producto.some(p => p.id !== itemId && (p as any).sku === (updateItemProductoDto as any).sku)) {
+      throw new BadRequestException(`Ya existe otro producto con el SKU "${(updateItemProductoDto as any).sku}"`);
+    }
+
+    // Aplicar las actualizaciones (mutamos el objeto del array porque trabajas en memoria)
+    const itemActualizado = Object.assign(itemActual, updateItemProductoDto);
+    this.producto[itemIndex] = itemActualizado;
+    return itemActualizado;
+  }
+
+  /* -----------------------
+     Helper methods (para Pipes / controllers)
+     ----------------------- */
+
+  existsByName(nombre: string): boolean {
+    return this.producto.some(p => p.nombre && p.nombre.toLowerCase() === nombre.toLowerCase());
+  }
+
+  existsBySku(sku: string): boolean {
+    return this.producto.some(p => (p as any).sku && (p as any).sku === sku);
+  }
+
+  getProductoIndexById(id: number): number {
+    return this.producto.findIndex(p => p.id === id);
+  }
+}

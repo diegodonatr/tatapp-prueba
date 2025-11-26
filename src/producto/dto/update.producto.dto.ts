@@ -15,7 +15,7 @@ export class UpdateItemProductoDto {
   @ApiProperty({ example: 'Shampoo', description: 'Nombre del item', maxLength: 255, required:false})
   @IsString({ message: 'El nombre debe ser texto'})
   @Length(5, 255, { message: 'El nombre debe tener entre 5 y 255 caracteres' })
-  nombre?: string;
+  nombre: string;
 
   @IsOptional()
   @ApiProperty({ example: 'Shampoo de 1 L anticaspa', description: 'Descripción del producto', minLength: 5, maxLength: 255, required:false})

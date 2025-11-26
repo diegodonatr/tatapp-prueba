@@ -4,7 +4,9 @@ import {
   IsNotEmpty, 
   MaxLength, 
   IsOptional, 
-  Length 
+  Length, 
+  IsNumber,
+  Min
 } from 'class-validator';
 
 export class CreateProductoDto {
@@ -16,27 +18,17 @@ export class CreateProductoDto {
    * - @IsNotEmpty: Asegura que no sea un string vacío.
    * - @MaxLength: Valida la longitud máxima.
    */
-  @ApiProperty({
-    description: 'Nombre del producto',
-    maxLength: 100, // Documenta la longitud máxima
-    example: 'Laptop Modelo X',
-  })
+ @ApiProperty({ example: 'Coca Cola 1.5L', minLength: 3, maxLength: 255 })
   @IsString()
-  @IsNotEmpty()
-  @MaxLength(100, {
-    message: 'El nombre no puede exceder los 100 caracteres',
-  })
+  @Length(3, 255)
   nombre: string;
 
   /**
    * Validación para: VARCHAR(500), opcional
    * - @IsOptional: Permite que el campo sea nulo o undefined.
    */
-  @ApiProperty({
-    description: 'Descripción detallada del producto',
-    maxLength: 500,
-    required: false, // Indica a Swagger que no es obligatorio
-  })
+  @ApiProperty({description: 'Descripción detallada del producto', maxLength: 500, required: false, // Indica a Swagger que no es obligatorio
+    })
   @IsString()
   @IsOptional() // Permite que este campo falte
   @MaxLength(500, {
@@ -61,4 +53,14 @@ export class CreateProductoDto {
     message: 'El SKU debe tener exactamente 8 caracteres',
   })
   sku: string;
+
+  @ApiProperty({ example: 1500 })
+  @IsNumber()
+  @Min(1)
+  precio: number;
+
+  @ApiProperty({ example: 100 })
+  @IsNumber()
+  @Min(0)
+  stock: number;
 }
