@@ -1,6 +1,6 @@
 services:
   backend:
-    image: ermin2025/tatapp-api:1.2.1
+    image: ermin2025/tatapp-api:1.2.2
     container_name: grupo1-backend-prod
     restart: always
     ports:

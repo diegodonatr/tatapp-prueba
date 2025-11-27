@@ -9,8 +9,11 @@ import { HttpExceptionFilter } from './http-exception/http-exception.filter';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   
-  app.enableCors();
-
+  app.enableCors({
+    origin: ['http://18.188.56.23', 'http://18.188.56.23:3000'],
+    credentials: true,
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+  });
 
   app.useGlobalInterceptors(new RequestInterceptorInterceptor());
 
@@ -58,7 +61,9 @@ async function bootstrap() {
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, document);
+  SwaggerModule.setup('api/docs', app, document, {
+    swaggerOptions: { persistAuthorization: true},
+  });
   await app.listen(port, '0.0.0.0');
 }
 bootstrap();
