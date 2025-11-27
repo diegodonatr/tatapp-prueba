@@ -2,3 +2,6 @@ erDiagram
     Usuario ||--|| Carrito : posee
     Carrito ||--o{ Carrito_Producto : tiene
     Producto ||--o{ Carrito_Producto : esta
+    Categoria ||--|{ Producto: esta
+    Producto||--o{ Resenia : tiene
+    Usuario ||-- o{ Resesia : escribe

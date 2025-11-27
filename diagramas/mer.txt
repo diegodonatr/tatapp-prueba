@@ -1,35 +1,54 @@
 Table USUARIO{
-  id VARCHAR(10) [primary key]
+  id INT PK
   nombre VARCHAR(20)
   rut Varchar(12)
-  telefono int
-  correo VARCHAR(15)
+  telefono VARCHAR(9)
+  correo VARCHAR(100)
   tipo VARCHAR(10)
 
 }
 
 Table CARRITO{
-  id_usuario VARCHAR(10) [not null, ref: > USUARIO.id]
+  id_usuario INT PK [not null, ref: > USUARIO.id]
 
 }
 
 Table CARRITO_PRODUCTO{
-  id_usuario VARCHAR(10) [not null, ref: > CARRITO.id_usuario]
-  id_producto VARCHAR(10) [not null, ref: > PRODUCTO.id]
-  cantidad int [not null, default: 1]
+  id_usuario INT PK [not null, ref: > CARRITO.id_usuario]
+  id_producto INT PK [not null, ref: > PRODUCTO.id]
+  cantidad INT [not null, default: 1]
 }
 
 Table PRODUCTO{
-  id VARCHAR(10) [primary key]
-  tipo VARCHAR(10)
-  nombre VARCHAR(20)
+  id INT [primary key]
+  tipo VARCHAR(20)
+  nombre VARCHAR(50)
   descripcion VARCHAR(50)
-  precio int
-  en_oferta BOOLEAN
-  descuento int
-  id_categoria VARCHAR(10)
+  precio INT
+  en_oferta TINYINT
+  descuento INT
+  id_categoria INT PK [NOT NULL, ref: > CATEGORIA.id_categoria]
   ubicacionX VARCHAR(10)
   ubicacionY VARCHAR(10)
   resenia_texto VARCHAR(255)
-  resenia_puntaje int
+  resenia_puntaje INT
+}
+
+Table RESENIA{
+  id INT PK [NOT NULL]
+  id_producto INT PK [NOT NULL, ref: > PRODUCTO.id]
+  id_usuario INT PK [NOT NULL, ref: > USUARIO.id]
+  calificacion INT [NOT NULL]
+  comentario VARCHAR(500) [NULL]
+  id_tienda INT [NULL]
+  creado TIMESTAMP [NOT NULL]
+  aprobado BOOLEAN [NOT NULL]
+}
+
+Table CATEGORIA{
+  id_categoria INT PK [NOT NULL]
+  nombre VARCHAR(100)
+  imagen longtext
+  activo tinyint(1)
+  id_producto INT PK [NOT NULL, ref: > PRODUCTO.id]
 }
