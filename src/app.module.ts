@@ -9,7 +9,7 @@ import { UsuarioModule } from './usuario/usuario.module';
 import { CarritoModule } from './carrito/carrito.module';
 import { ServicioModule } from './servicio/servicio.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { join } from 'path';
+//import { join } from 'path';
 
 @Module({
   imports: [
@@ -26,7 +26,8 @@ import { join } from 'path';
         username: configService.get<string>('DB_USERNAME'),
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_NAME'),
-        entities: [join(__dirname + '/**/*.entity{.ts,.js}')],
+        //entities: [join(__dirname + '/**/*.entity{.ts,.js}')],
+        autoLoadEntities: true,
         synchronize: false,
       }),
       inject: [ConfigService],

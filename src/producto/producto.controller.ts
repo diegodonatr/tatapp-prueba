@@ -25,7 +25,7 @@ export class ProductoController {
   @ApiOperation({summary: 'Obtener todos los Productos'})
   @ApiOkResponse({description: 'Respuesta satisfactoria', isArray: true, type: ProductoDto})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
-  getTodoElProducto(): ProductoDto[] {
+  getTodoElProducto(){
     return this.productoService.getTodoElProducto();
   }
   
@@ -36,7 +36,7 @@ export class ProductoController {
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
   @ApiBadRequestResponse({description: 'El id de la categoría no es válido'})
   @ApiNotFoundResponse({description: 'Categoría no encontrada o sin productos'})
-  filtrarProductoByCategoriaId(@Param('categoriaId', ParseIntPipe) categoriaId: number): ProductoDto[] {
+  filtrarProductoByCategoriaId(@Param('categoriaId', ParseIntPipe) categoriaId: number){
     return this.productoService.filtrarProductoByCategoriaId(categoriaId);
   }
 
@@ -79,7 +79,7 @@ export class ProductoController {
   @ApiOperation({summary: 'Obtener todas las categorías disponibles'})
   @ApiOkResponse({description: 'Respuesta satisfactoria', isArray: true, type: CategoriaDto})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
-  getAllCategorias(): CategoriaDto[] {
+  getAllCategorias(){
     return this.productoService.getAllCategorias();
   }
 
@@ -87,7 +87,7 @@ export class ProductoController {
   @ApiOperation({summary: 'Obtener todas las ofertas disponibles'})
   @ApiOkResponse({description: 'Respuesta satisfactoria', isArray: true, type: ProductoDto})
   @ApiInternalServerErrorResponse({description: 'Error inesperado del servidor'})
-  getOfertas(): ProductoDto[] {
+  getOfertas() {
     return this.productoService.getOfertas();
   }
 

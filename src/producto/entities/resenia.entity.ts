@@ -1,10 +1,17 @@
-import { Usuario } from "src/usuario/entities/usuario.entity";
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Producto } from "./producto.entity";
 
-export class Resenia {
-    constructor(
-        public id: number,
-        public texto: string,
-        public calificacion: number,
-        public usuario: Usuario,
-    ){};
+@Entity({ name: 'RESENIA'})
+export class Resenia{
+    @PrimaryGeneratedColumn()
+    idResenia: number;
+
+    @Column({type: 'varchar', length: 500})
+    comentario: string;
+
+    @Column({type: 'int'})
+    calificacion: number;
+
+    // @OneToMany(() => Producto, producto => producto.idResenia)
+    // productos: Producto[];
 }

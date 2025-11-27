@@ -5,6 +5,10 @@ import { CategoriaDto } from './dto/categoria.dto';
 import { ReseniaDto } from './dto/resenia.dto';
 import { UsuarioDto } from 'src/usuario/dto/usuario.dto';
 import { UpdateItemProductoDto } from './dto/update.producto.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Producto } from './entities/producto.entity';
+import { Equal, Repository } from 'typeorm';
+import { Categoria } from './entities/categoria.entity';
 
 
 @Injectable()
@@ -18,9 +22,13 @@ export class ProductoService {
   private nextProductoId = 1;
   private nextCategoriaId = 1;
 
-  constructor(){
-    this.cargarProductoDummy();
-  }
+  constructor(
+    @InjectRepository(Producto)
+    private readonly productoRepository: Repository<Producto>,
+
+    @InjectRepository(Categoria)
+    private readonly categoriaRepository: Repository<Categoria>
+  ){}
 
   cargarProductoDummy() {
     this.producto = [];
@@ -117,17 +125,16 @@ export class ProductoService {
     return this.producto;
   }
 
-   getTodoElProducto(): ProductoDto[] {
-    return this.producto;
+   async getTodoElProducto(): Promise<Producto[]> {
+    return await this.productoRepository.find();
   }
 
-  filtrarProductoByCategoriaId(categoriaId: number): ProductoDto[] {
-    const productosFiltrados = this.producto.filter((elemento) => elemento.idCategoria === categoriaId);
-    if (productosFiltrados.length === 0) {
-      throw new NotFoundException(`No se encontraron productos para la categoría con ID ${categoriaId}`);
-    }
-    return productosFiltrados;
+  async filtrarProductoByCategoriaId(idCategoria: number): Promise<Producto[]> {
+    return await this.productoRepository.find({
+      where: { idCategoria }
+    });
   }
+
 
   filtrarProductoByTexto(texto: string): ProductoDto[] {
     // Si el input está vacío es un error de cliente
@@ -178,12 +185,16 @@ export class ProductoService {
   }
 
   // Servicios para el Home:
-  getAllCategorias(): CategoriaDto[] {
-    return this.categorias;
+  async getAllCategorias(): Promise<Categoria[]> {
+    return await this.categoriaRepository.find();
   }
 
-  getOfertas(): ProductoDto[] {
-    return this.producto.filter((p) => p.enOferta === true);
+  async getOfertas(): Promise<Producto[]> {
+    const productos = await this.productoRepository.find({
+      where: { enOferta: true },
+    });
+
+    return productos;
   }
 
   editarItemProducto(itemId: number, updateItemProductoDto: UpdateItemProductoDto): ProductoDto {

@@ -24,82 +24,74 @@ Para ejecutar el proyecto, asegúrate de contar con:
 1.  En la raíz del proyecto, crea un archivo llamado `.env`.
 2.  Completa las siguientes variables de entorno. Son **cruciales** para que Docker Compose pueda levantar la base de datos y la API.
 
+**Entorno de desarrollo (production)**
 ```bash
-# VARIABLES DE LA APLICACIÓN
-# NODE_ENV=development o production
-NODE_ENV=development
-# Puerto interno del contenedor (debe coincidir con el main.ts)
+NODE_ENV=production
+```
+**Puerto**
+```bash
 PORT=3000
+```
 
-# VARIABLES DE LA BASE DE DATOS (MySQL)
-# Usadas por docker-compose.yml y la API
-DB_HOST=db
+**Conexión con la base de datos MySQL**
+```bash
 DB_PORT=3306
-DB_NAME=tata_db
-DB_USER=tata_user
-DB_PASSWORD=tata_password
-DB_ROOT_PASSWORD=root_secret
+DB_NAME=tatapp_prod
+DB_USER=tatapp_user
+DB_PASSWORD=1234
+DB_HOST= db
+DB_ROOT_PASSWORD=1234
+DB_USER=tatapp_user
+```
 
-# Despliegue y Ejecución (Docker)
-# Este es el método recomendado y el que se utiliza en el servidor EC2. Utiliza Docker Compose para levantar la API, la Base de Datos (db) y el gestor de migraciones (flyway).
+**Despliegue**
 
-1. #Para construir y levantar por primera vez:
+Para construir y levantar por primera vez:
 
-$ docker-compose -f docker-compose.yml up -d --build
+```bash
+docker-compose -f docker-compose.yml up -d --build
+```
 
-2. # Para detener la aplicación:
+**Instalar dependencias**
 
-$ docker-compose -f docker-compose.yml down
-
-3. # Para actualizar el servidor (después de subir nuevo código):
-
-#Paso A: Detener los contenedores
-
-$ docker-compose -f docker-compose.yml down
-
-# Paso B: Instalar nuevas dependencias (SOLO si package.json cambió)
-
+```bash
 $ docker-compose -f docker-compose.yml run --rm api npm install
+```
 
-# Paso C: Levantar los servicios con el nuevo código
+**Acceso al servidor (Swagger)**
 
-$ docker-compose -f docker-compose.yml up -d
-
-# Migraciones (Flyway)
-# El proyecto utiliza Flyway (en el servicio flyway de Docker Compose) para gestionar el esquema de la base de datos. Las migraciones (.sql) se encuentran en la carpeta /sql y se aplican automáticamente al ejecutar docker-compose up.
-
-# Acceso al Servidor
-# La API del proyecto Tatapp está desplegada en la IP pública http://3.139.90.244 en el puerto 3000. La documentación de Swagger se encuentra en:
+La API del proyecto Tatapp está desplegada en la IP pública http://3.139.90.244 en el puerto 3000. La documentación de Swagger se encuentra en:
 
 http://3.139.90.244:3000/api/docs
 
-# Instalación y Ejecución (Local)
-# Sigue estos pasos para instalar y ejecutar el proyecto localmente sin Docker. (Requiere que tengas tu propia instancia de MySQL corriendo y configurada en tu .env).
+**Instalación Local**
 
-1. # Clona el repositorio en tu computador
+Sigue estos pasos para instalar y ejecutar el proyecto localmente sin Docker. (Requiere que tengas tu propia instancia de MySQL corriendo y configurada en tu .env).
 
+>Clona el repositorio en tu computador
+
+```bash
 $ git clone [https://github.com/bootcamp-uchile-2025/grupo-1-backend.git](https://github.com/bootcamp-uchile-2025/grupo-1-backend.git)
+```
 
-2. # Entra al directorio del repositorio clonado
+>Entra al directorio del repositorio clonado
 
+```bash
 $ cd grupo-1-backend
+```
 
-3. # Instala las dependencias necesarias
+>Instala las dependencias necesarias
 
+```bash
 $ npm install
+```
+>Ejecuta la aplicación:
 
-4. Ejecuta la aplicación:
-
-# ENTORNO DESARROLLO
-$ npm run start
-
-# ENTORNO DESARROLLO - WATCH MODE
+```bash
 $ npm run start:dev
+```
 
-# ENTORNO DE PRODUCCIÓN
-$ npm run start:prod
-
-Estructura del Proyecto
+**Estructura del Proyecto**
 
 grupo-1-backend
 ├── src
@@ -142,31 +134,21 @@ grupo-1-backend
 │
 └── test
 
-# Documentación de la API (Swagger)
-# Puedes acceder a la documentación de la API en Swagger una vez que inicies el servidor.
+**Flujo de trabajo para desarrollo**
 
-# Ambiente Local (Docker o No-Docker): http://localhost:3000/api/docs
+En este proyecto, seguimos un flujo de trabajo basado en ramas para el desarrollo de nuevas características y corrección de errores.
 
-# Ambiente de Producción (AWS): http://3.139.90.244:3000/api/docs
+**Branch Principal**
 
-# Flujo de trabajo para desarrollo
-# En este proyecto, seguimos un flujo de trabajo basado en ramas para el desarrollo de nuevas características y corrección de errores.
+La rama principal de este proyecto es main. Esta rama contiene la última versión estable del proyecto.
 
-# Branch Principal
-# La rama principal de este proyecto es main. Esta rama contiene la última versión estable del proyecto y no debe modificarse directamente.
 
-# Creación de Branches para Desarrollo
-# Cuando se desarrolla una nueva funcionalidad o se corrige un error, es necesario crear una rama específica para ello, derivada de main.
+**Contacto**
 
-# Integración a Producción
-# Una vez completados los cambios en tu rama, crea un Pull Request (PR) hacia la rama main para revisión. El PR debe contener una descripción clara de los cambios y cualquier instrucción necesaria para probarlos.
-
-# Contacto
-# Esta API fue desarrollada por el equipo Backend de la Célula Dante. En caso de cualquier duda, comentario o sugerencia, favor contactar a cualquiera de los integrantes del área Backend:
+Esta API fue desarrollada por el equipo Backend de la Célula Dante. En caso de cualquier duda, comentario o sugerencia, favor contactar a cualquiera de los integrantes del área Backend:
 
 Diego Donat (https://github.com/diegodonatr)
 
-Andrés Jara (https://github.com/vAndresJara)
 
 Valentina Villanueva (https://github.com/ValentinaConstanza)
 

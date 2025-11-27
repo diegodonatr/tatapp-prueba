@@ -6,11 +6,12 @@ export class ProductoValidationPipe implements PipeTransform {
 
   constructor(private readonly productoService: ProductoService) {}
 
-  transform(value: any) {
+  async transform(value: any) {
 
     // Si el valor es número se valida como ID
     if (typeof value === 'number') {
-      const existe = this.productoService.getTodoElProducto().some(p => p.id === value);
+      const productos = await this.productoService.getTodoElProducto();
+      const existe = productos.some(p => p.id === value);
 
       if (!existe) {
         throw new NotFoundException(`No existe un producto con el ID ${value}`);

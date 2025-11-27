@@ -1,19 +1,48 @@
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { Categoria } from "./categoria.entity";
 import { Resenia } from "./resenia.entity";
 
-export type ItemTipo = 'producto'|'servicio';
+@Entity({ name: 'PRODUCTO'})
 export class Producto {
-    constructor(
-        public id: number,
-        public tipo: ItemTipo,
-        public nombre: string,
-        public descripcion: string,
-        public precio: number,
-        public enOferta: boolean,
-        public descuento: number,
-        public categoria: Categoria,
-        public ubicacionX: string,
-        public ubicacionY: string,
-        public resenia: Resenia,
-    ){};
+    @PrimaryGeneratedColumn()
+    id: number;
+    
+    @Column({type: 'varchar', length: 20})
+    tipo: string;
+
+    @Column({type: 'varchar', length: 50})
+    nombre: string;
+
+    @Column({type: 'varchar', length: 50})
+    descripcion: string;
+
+    @Column({type: 'int'})
+    precio: number;
+
+    @Column({type: 'tinyint', default: 1, name: 'en_oferta'})
+    enOferta: boolean;
+
+    @Column({type: 'int'})
+    descuento: number;
+
+    @Column({ name: 'id_categoria', type: 'int'})
+    idCategoria: number;
+
+    @Column({type: 'varchar', length: 20})
+    ubicacionX: string;
+
+    @Column({type: 'varchar', length: 20})
+    ubicacionY: string;
+
+    // @ManyToOne(() => Resenia, resenia => resenia.productos, { eager: false })
+    // @JoinColumn({ name: 'id_resenia'})
+    @Column({type: 'varchar', length: 255, name: 'resenia_texto'})
+    reseniaTexto: string;
+
+    @Column({type: 'int', name: 'resenia_puntaje'})
+    reseniaPuntaje: number;
+
+    @ManyToOne(() => Categoria, categoria => categoria.productos)
+    @JoinColumn({ name: 'id_categoria'})
+    categoria: Categoria;
 }
