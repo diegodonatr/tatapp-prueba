@@ -5,10 +5,11 @@ import { ProductoValidationPipe } from './pipes/producto-validation/producto-val
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Producto } from './entities/producto.entity';
 import { Categoria } from './entities/categoria.entity';
+import { SubCategoria } from './entities/subcategoria.entity';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Producto, Categoria])
+    TypeOrmModule.forFeature([Producto, Categoria, SubCategoria])
   ],
   controllers: [ProductoController],
   providers: [ProductoService, ProductoValidationPipe],
