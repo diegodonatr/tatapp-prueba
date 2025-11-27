@@ -35,7 +35,6 @@ async function bootstrap() {
   
   const configService: ConfigService = app.get(ConfigService);
   const port: number = configService.get<number>('PORT') || 3000;
-  const serverUrl = configService.get<string>('SERVER_URL') || `http://localhost:${port}`;
   const pkg = require('../package.json');
 
 
@@ -57,7 +56,7 @@ async function bootstrap() {
     )
     .setVersion(versionProyecto)
     .setLicense(licenciaProyecto, '')
-    .addServer(serverUrl)
+    .addServer('http://18.188.56.23:3000')
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);
