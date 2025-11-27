@@ -21,4 +21,3 @@ export class Usuario {
     @Column({ name: 'tipo', type: 'varchar', length:10, nullable: true })
     tipo?: string;
 }
-
