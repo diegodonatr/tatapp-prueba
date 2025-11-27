@@ -55,14 +55,14 @@ docker-compose -f docker-compose.yml up -d --build
 **Instalar dependencias**
 
 ```bash
-$ docker-compose -f docker-compose.yml run --rm api npm install
+npm install
 ```
 
 **Acceso al servidor (Swagger)**
 
-La API del proyecto Tatapp está desplegada en la IP pública http://3.139.90.244 en el puerto 3000. La documentación de Swagger se encuentra en:
+La API del proyecto Tatapp está desplegada en la IP pública http://18.188.56.23 en el puerto 3000. La documentación de Swagger se encuentra en:
 
-http://3.139.90.244:3000/api/docs
+http://18.188.56.23:3000/api/docs
 
 **Instalación Local**
 
@@ -71,7 +71,7 @@ Sigue estos pasos para instalar y ejecutar el proyecto localmente sin Docker. (R
 >Clona el repositorio en tu computador
 
 ```bash
-$ git clone [https://github.com/bootcamp-uchile-2025/grupo-1-backend.git](https://github.com/bootcamp-uchile-2025/grupo-1-backend.git)
+$ git clone https://github.com/bootcamp-uchile-2025/grupo-1-backend.git
 ```
 
 >Entra al directorio del repositorio clonado
@@ -92,7 +92,7 @@ $ npm run start:dev
 ```
 
 **Estructura del Proyecto**
-
+```bash
 grupo-1-backend
 ├── src
 │   ├── carrito
@@ -133,6 +133,7 @@ grupo-1-backend
 │   └── main.ts
 │
 └── test
+```
 
 **Flujo de trabajo para desarrollo**
 

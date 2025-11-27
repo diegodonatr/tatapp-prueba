@@ -9,11 +9,7 @@ import { HttpExceptionFilter } from './http-exception/http-exception.filter';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   
-  app.enableCors({
-    origin: '*', // O mejor, la URL de tu frontend: 'http://tu-frontend.com'
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
-    credentials: true,
-  });
+  app.enableCors();
 
 
   app.useGlobalInterceptors(new RequestInterceptorInterceptor());
