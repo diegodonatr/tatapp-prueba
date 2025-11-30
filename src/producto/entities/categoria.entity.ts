@@ -14,9 +14,6 @@ export class Categoria {
     @Column({type: 'tinyint'})
     public activo: boolean
 
-    @OneToMany(() => Producto, producto => producto.idCategoria)
-    productos: Producto[]
-
-    @OneToMany(() => SubCategoria, subcategoria => subcategoria.categoria)
+    @OneToMany(() => SubCategoria, subcategoria => subcategoria.producto)
     subcategorias: SubCategoria[];
 }

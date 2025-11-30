@@ -1,7 +1,15 @@
-import { Producto } from "src/producto/entities/producto.entity";
+import { Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { CarritoProducto } from "./carrito-producto.entity";
+import { Usuario } from "src/usuario/entities/usuario.entity";
 
+@Entity()
 export class Carrito {
-  constructor(
-    public idUsuario: string,
-    public itemsCarrito: Producto[]) {}
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @ManyToOne(() => Usuario, usuario => usuario.carritos, { eager: true })
+  usuario: Usuario;
+
+  @OneToMany(() => CarritoProducto, cp => cp.carrito, { cascade: true })
+  productos: CarritoProducto[];
 }
